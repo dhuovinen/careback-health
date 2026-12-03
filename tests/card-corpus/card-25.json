@@ -1,0 +1,28 @@
+{
+  "front": "Blue Cross Blue Shield\nOpen Access Plus POS\nCASEY PLACEHOLDER\nID\nZFX59403102\nGroup No. 99020035\nDependents: QUINN PLACEHOLDER\nEffective: 2027-01-01\nSpecialist - $60\nPCP: $25\nUrgent Care - $100\nER Visit $350\nRxBIN 610502\nRx PCN 9999\nRxGrp RX1457\n",
+  "back": "Customer Service: 1 (800) 555-4527\nPharmacy Help Desk: 800-555-1306\n24/7 Nurse Line: 800-555-5755\nPrior Authorization: 800.555.6935\nSubmit claims to: Blue Cross Blue Shield Claims, PO Box 8772, Madison, WI 53703\nEDI Payer ID: 13228\nwww.bluecrossblueshield.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Blue Cross Blue Shield",
+    "plan_type": "POS",
+    "group_number": "99020035",
+    "member_number": "ZFX59403102",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Casey Placeholder",
+      "Quinn Placeholder"
+    ],
+    "copays": {
+      "specialist": 6000,
+      "primary_care": 2500,
+      "urgent_care": 10000,
+      "emergency": 35000
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "9999",
+    "rx_group": "RX1457",
+    "payer_id": "13228",
+    "member_services_phone": "800-555-4527",
+    "claims_address": "Blue Cross Blue Shield Claims, PO Box 8772, Madison, WI 53703"
+  }
+}

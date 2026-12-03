@@ -1,0 +1,27 @@
+{
+  "front": "UnitedHealthcare\nChoice Plus PPO\nSubscriber: QUINN DUMMOND\nIdentification No. U93441687\nGrp # 88723219\nDependents: PAT DUMMOND, JORDAN DUMMOND\nEff. Date: 2026-01-01\nSpecialist $40   PCP Visit: $35\n",
+  "back": "Member Services 1 (800) 555-2932\nProvider Services: 800.555.8757\nPrior Authorization: 800-555-7971\nSubmit claims to: PO Box 85284\nDallas, TX 75201\nPayor ID: 90380\nwww.unitedhealthcare.example\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "UnitedHealthcare",
+    "plan_type": "PPO",
+    "group_number": "88723219",
+    "member_number": "U93441687",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Jordan Dummond",
+      "Pat Dummond",
+      "Quinn Dummond"
+    ],
+    "copays": {
+      "specialist": 4000,
+      "primary_care": 3500
+    },
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "90380",
+    "member_services_phone": "800-555-2932",
+    "claims_address": "PO Box 85284, Dallas, TX 75201"
+  }
+}

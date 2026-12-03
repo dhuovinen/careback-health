@@ -1,0 +1,27 @@
+{
+  "front": "Premera Blue Cross\nChoice POS\nMembers\nALEX PLACEHOLDER  P47630658-01\nJORDAN PLACEHOLDERP47630658-02\nAVERY PLACEHOLDER P47630658-03\nGrp # 22649489\nEffective: 2027-01-01\nPrimary Care: $20\nSpecialist Visit $75\nRxBIN 003858\nPCN: MEDADV\nRxGroup RX6540\n",
+  "back": "",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Premera",
+    "plan_type": "POS",
+    "group_number": "22649489",
+    "member_number": "P47630658-01",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Alex Placeholder",
+      "Avery Placeholder",
+      "Jordan Placeholder"
+    ],
+    "copays": {
+      "primary_care": 2000,
+      "specialist": 7500
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX6540",
+    "payer_id": null,
+    "member_services_phone": null,
+    "claims_address": null
+  }
+}

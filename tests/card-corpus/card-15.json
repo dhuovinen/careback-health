@@ -1,0 +1,22 @@
+{
+  "front": "MetLife\nDental PPO\nJAMIE DUMMOND\nMember ID\nDXP74454071\nGroup: 63428\nEff Date: Jan 1, 2027\nThis card does not guarantee coverage.\n",
+  "back": "Customer Service: 1-800-555-5207\nProvider Services: 800-555-2322\nSend claims to: PO Box 55746\nMadison, WI 53703\nPayer ID 63449\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "dental",
+    "insurer": "MetLife",
+    "plan_type": null,
+    "group_number": "63428",
+    "member_number": "DXP74454071",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Jamie Dummond"
+    ],
+    "copays": {},
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "63449",
+    "member_services_phone": "800-555-5207",
+    "claims_address": "PO Box 55746, Madison, WI 53703"
+  }
+}

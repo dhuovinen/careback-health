@@ -1,0 +1,27 @@
+{
+  "front": "Cedar Valley Health\nOpen Access PPO\nName: CASEY DUMMOND\nMember ID: 19021004\nGRP: 70729\nCovered Members: ALEX DUMMOND\nEffective Date Jan 1, 2027\nSPC - $60\nER Visit $150\nPCP: $35\nRx BIN 610014   Rx PCN ADV   Rx Group: RX3977\n",
+  "back": "For Members: 1 (800) 555-2656\nProvider Services: 1-800-555-7993\nPrior Authorization: 800.555.6219\nSubmit claims to: PO Box 35192\nSpringfield, IL 62701\nPayer ID 42641\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Cedar Valley Health",
+    "plan_type": "PPO",
+    "group_number": "70729",
+    "member_number": "19021004",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Alex Dummond",
+      "Casey Dummond"
+    ],
+    "copays": {
+      "specialist": 6000,
+      "emergency": 15000,
+      "primary_care": 3500
+    },
+    "rx_bin": "610014",
+    "rx_pcn": "ADV",
+    "rx_group": "RX3977",
+    "payer_id": "42641",
+    "member_services_phone": "800-555-2656",
+    "claims_address": "PO Box 35192, Springfield, IL 62701"
+  }
+}

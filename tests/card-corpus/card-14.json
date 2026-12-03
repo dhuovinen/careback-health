@@ -1,0 +1,29 @@
+{
+  "front": "Blue Cross Blue Shield\nConnect EPO\nSubscriber: CASEY TESTER   ID # 02046097354\nGRP: 7503065\nDependent(s): ALEX TESTER, JAMIE TESTER\nEffective Date 1/1/2026\nEmergency Room: $250   Office Visit - $20   Specialist Visit: $40   Urgent Care: $50\nRx BIN 003858   RxPCN 9999   RXGRP RX7806\n",
+  "back": "Member Services: 1-800-555-7248\nSend claims to: PO Box 97170\nColumbus, OH 43215\nPayor ID: 32262\nThis card does not guarantee coverage.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Blue Cross Blue Shield",
+    "plan_type": "EPO",
+    "group_number": "7503065",
+    "member_number": "02046097354",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Alex Tester",
+      "Casey Tester",
+      "Jamie Tester"
+    ],
+    "copays": {
+      "emergency": 25000,
+      "primary_care": 2000,
+      "specialist": 4000,
+      "urgent_care": 5000
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "9999",
+    "rx_group": "RX7806",
+    "payer_id": "32262",
+    "member_services_phone": "800-555-7248",
+    "claims_address": "PO Box 97170, Columbus, OH 43215"
+  }
+}

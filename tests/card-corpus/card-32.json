@@ -1,0 +1,28 @@
+{
+  "front": "Blue Cross Blue Shield\nPreferred PPO\nName              ID Number\nAVERY PLACEHOLDER 05669079-01\nPAT PLACEHOLDER   05669079-02\nGroup: 382971\nEff. Date: 2027-01-01\nUC $75\nER: $250\nSpec - $60\nPCP Visit - $20\nBIN: 610014   PCN MEDADV   RXGRP RX4359\n",
+  "back": "Member Services\n800-555-9711\nClaims: PO Box 91970\nColumbus, OH 43215\nEDI Payer ID: 12655\nwww.bluecrossblueshield.example\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Blue Cross Blue Shield",
+    "plan_type": "PPO",
+    "group_number": "382971",
+    "member_number": "05669079-01",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Avery Placeholder",
+      "Pat Placeholder"
+    ],
+    "copays": {
+      "urgent_care": 7500,
+      "emergency": 25000,
+      "specialist": 6000,
+      "primary_care": 2000
+    },
+    "rx_bin": "610014",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX4359",
+    "payer_id": "12655",
+    "member_services_phone": "800-555-9711",
+    "claims_address": "PO Box 91970, Columbus, OH 43215"
+  }
+}

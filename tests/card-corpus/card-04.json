@@ -1,0 +1,28 @@
+{
+  "front": "Aetna\nPreferred PPO\nName: CASEY SPECIMEN   ID # 469979434\nGroup No. 4156093\nDependents: PAT SPECIMEN\nEff. Date: 01/01/26\nPrimary Care: $30\nSPC: $40\nUC $50\nER Visit: $500\nPresent this card at each visit.\n",
+  "back": "Customer Care: 1 (800) 555-9881\nMedical Claims: Aetna, PO Box 74799, Madison, WI 53703\nElectronic Payer ID: 93974\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Aetna",
+    "plan_type": "PPO",
+    "group_number": "4156093",
+    "member_number": "469979434",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Casey Specimen",
+      "Pat Specimen"
+    ],
+    "copays": {
+      "primary_care": 3000,
+      "specialist": 4000,
+      "urgent_care": 5000,
+      "emergency": 50000
+    },
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "93974",
+    "member_services_phone": "800-555-9881",
+    "claims_address": "Aetna, PO Box 74799, Madison, WI 53703"
+  }
+}

@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% macro options(values, selected, blank=None) %}{% if blank is not none %}<option value="">{{ blank }}</option>{% endif %}{% for o in values %}<option value="{{ o }}" {{ 'selected' if o == selected }}>{{ o|humanize }}</option>{% endfor %}{% endmacro %}
+{% block content %}
+<div class="page-head"><h1>Settings</h1><span class="muted small">{% if path_import %}Changes are saved to the database and written to data/settings.json{% else %}Changes are saved for your household. <a href="/settings/export">Download settings.json</a> for the converter{% endif %}</span></div>
+{% if error %}<div class="alert bad">{{ error }}</div>{% endif %}
+{% if saved %}<div class="alert good">Saved.</div>{% endif %}
+
+<div class="callout">
+  {% if primary %}
+  <div class="muted small">Primary insurer</div>
+  <h2 class="flush">{{ primary.insurer }}</h2>
+  <div class="small">{{ primary.plan_name }} · plan year {{ primary.plan_year }}{% if primary.member_ids %} · covers {% for mid in primary.member_ids %}{{ member_names.get(mid, mid) }}{{ ', ' if not loop.last }}{% endfor %}{% endif %}</div>
+  {% else %}
+  <strong>No primary insurer set.</strong> Set "Coverage order" to Primary on a plan below.
+  {% endif %}
+</div>
+
+<nav class="toc small"><a href="#plans">Insurance plans</a><a href="#members">Household members</a><a href="#accounts">Payment accounts</a><a href="#providers">Providers</a><a href="#relationships">Provider matches</a><a href="#reconciliation">Reconciliation</a>{% if not path_import %}<a href="#review">Reviewing uploads</a>{% endif %}</nav>
+
+<section id="reconciliation" class="section">
+  <h2>Reconciliation</h2>
+  <div class="card">
+    <form method="post" action="/settings/reconciliation" class="inline">{{ csrf_input() }}
+      <label>Days to wait for an EOB or another document<input name="waiting_days" type="number" min="1" max="365" class="w-6" value="{{ waiting_days }}"></label>
+      <button class="btn primary">Save</button>
+    </form>
+    <p class="muted small">Until then a visit is "Awaiting EOB" or "Awaiting documents"; after it, "Missing documents". Differences under $1.00 are cleared within tolerance, and a provider is flagged once they add up to more than $5.00 in a plan year.</p>
+  </div>
+</section>
+
+{% if not path_import %}
+<section id="review" class="section">
+  <h2>Reviewing uploads</h2>
+  <div class="card">
+    <form method="post" action="/settings/review" class="inline">{{ csrf_input() }}
+      <label>Mark a field "Check" when the reader is less than
+        <select name="check_below">{% for c in check_below %}<option value="{{ c }}" {{ 'selected' if c == review.check_below }}>{{ (c * 100)|int }}% sure</option>{% endfor %}</select>
+      </label>
+      <label>Show how sure the reader was
+        <select name="show_confidence">
+          {% for v, t in [('flagged', 'Only on fields marked Check'), ('always', 'On every field'), ('never', 'Never')] %}<option value="{{ v }}" {{ 'selected' if v == review.show_confidence }}>{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+      <button class="btn primary">Save</button>
+    </form>
+    <p class="muted small">"100% sure" marks every field the reader wasn't certain of, so you look at more of them. Whatever you choose, check the marked fields against the document before you confirm.</p>
+  </div>
+</section>
+{% endif %}
+
+<section id="plans" class="section">
+  <h2>Insurance plans</h2>
+  <div class="card">
+    <p class="flush">Your plans, what they cover, and their deductibles and out-of-pocket maximums are on the <a href="/coverage">Coverage</a> page, where you also edit them.</p>
+    {% if plans %}<ul class="kv section">{% for p in plans %}<li><span><a href="/coverage?year={{ p.plan_year }}#plan-{{ p.id }}">{{ p.insurer }}{% if p.plan_name %}, {{ p.plan_name }}{% endif %}</a> <span class="muted small">{{ p.plan_year }}{% if p.coverage_order %} · {{ p.coverage_order|humanize }}{% endif %}</span></span><span class="small {{ 'good-ink' if p.terms_confirmed else 'warn-ink' }}">{{ 'Terms confirmed' if p.terms_confirmed else 'Terms not confirmed' }}</span></li>{% endfor %}</ul>{% endif %}
+    <p class="section flush"><a class="btn" href="/coverage">Open Coverage</a></p>
+  </div>
+</section>
+
+<section id="members" class="section">
+  <h2>Household members</h2>
+  <div class="card">
+    {% for m in members %}
+    <form method="post" action="/settings/members" class="inline settings-row">{{ csrf_input() }}
+      <input type="hidden" name="id" value="{{ m.id }}">
+      <label>Name<input name="name" value="{{ m.name }}" required></label>
+      <label>Relationship<select name="relationship">{{ options(opts.relationships, m.relationship) }}</select></label>
+      <label>Names in source files (one per line)<textarea name="aliases" rows="2">{{ (m.aliases or [])|join('\n') }}</textarea></label>
+      <button class="btn">Save</button>
+    </form>
+    {% endfor %}
+    <form method="post" action="/settings/members" class="inline settings-row">{{ csrf_input() }}
+      <label>Name<input name="name" required placeholder="New member"></label>
+      <label>Relationship<select name="relationship">{{ options(opts.relationships, 'child') }}</select></label>
+      <label>Names in source files (one per line)<textarea name="aliases" rows="2"></textarea></label>
+      <button class="btn primary">Add member</button>
+    </form>
+  </div>
+</section>
+
+<section id="accounts" class="section">
+  <h2>Payment accounts</h2>
+  <div class="card">
+    {% for a in accounts %}
+    <form method="post" action="/settings/accounts" class="inline settings-row">{{ csrf_input() }}
+      <input type="hidden" name="id" value="{{ a.id }}">
+      <label>Name<input name="name" value="{{ a.name }}" required></label>
+      <label>Type<select name="type">{{ options(opts.account_types, a.type) }}</select></label>
+      <button class="btn">Save</button>
+    </form>
+    {% endfor %}
+    <form method="post" action="/settings/accounts" class="inline settings-row">{{ csrf_input() }}
+      <label>Name<input name="name" required placeholder="e.g. FSA 2026"></label>
+      <label>Type<select name="type">{{ options(opts.account_types, 'credit_card') }}</select></label>
+      <button class="btn primary">Add account</button>
+    </form>
+  </div>
+</section>
+
+<section id="providers" class="section">
+  <h2>Providers</h2>
+  <p class="muted small">"Names in source files" maps the insurer's provider name and the HSA card merchant name to this provider. Assigning members lets HSA payments with no claim be attributed.</p>
+  <div class="card">
+    {% for p in providers %}
+    <details class="settings-item">
+    <summary><strong>{{ p.name }}</strong> <span class="small muted">{{ (p.kind or 'other')|humanize }} · {{ (p.network_status or 'unknown')|humanize }}{% if p.aliases and p.aliases|length > 1 %} · {{ p.aliases|length }} names{% endif %}</span></summary>
+    <form method="post" action="/settings/providers/{{ p.id }}" class="inline settings-row">{{ csrf_input() }}
+      <label>Name<input name="name" value="{{ p.name }}" required></label>
+      <label>Kind<select name="kind">{{ options(opts.provider_kinds, p.kind) }}</select></label>
+      <label>Network<select name="network_status">{{ options(opts.network_statuses, p.network_status or 'unknown') }}</select></label>
+      <label>Names in source files<textarea name="aliases" rows="2">{{ (p.aliases or [])|join('\n') }}</textarea></label>
+      <div><div class="muted small">Members served</div>
+        {% for m in members %}<label class="check-label"><input type="checkbox" name="member_ids" value="{{ m.id }}" {{ 'checked' if m.id in (p.member_ids or []) }}> {{ m.name }}</label>{% endfor %}
+      </div>
+      <button class="btn">Save</button>
+    </form>
+    </details>
+    {% else %}<p class="muted">No providers yet: they're added from your documents.</p>{% endfor %}
+  </div>
+</section>
+
+<section id="relationships" class="section">
+  <h2>Provider matches</h2>
+  <p class="muted small">Provider records that may be the same individual or organization. Suspected and confirmed matches are reconciled together; suspected ones are flagged until you decide.</p>
+  <div class="card">
+    {% for r in relationships %}
+    <form method="post" action="/settings/relationships/{{ r.id }}" class="inline settings-row">{{ csrf_input() }}
+      <div class="grow-wide">
+        <strong>{{ provider_names.get(r.provider_id, r.provider_id) }}</strong> ↔ <strong>{{ provider_names.get(r.related_provider_id, r.related_provider_id) }}</strong>
+        <div class="small">{{ r.relationship|humanize }}{% if r.evidence %} · {{ r.evidence }}{% endif %}</div>
+      </div>
+      <label>Status<select name="status">{{ options(['suspected', 'confirmed', 'rejected'], r.status) }}</select></label>
+      <label>Notes<input name="notes" value="{{ r.notes or '' }}" class="w-16"></label>
+      <button class="btn">Save</button>
+    </form>
+    {% else %}<p class="muted">No provider matches.</p>{% endfor %}
+  </div>
+</section>
+
+{% endblock %}

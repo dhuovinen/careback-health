@@ -1,0 +1,28 @@
+{
+  "front": "UnitedHealthcare\nOpen Access Plus POS\nName              ID Number\nMORGAN TESTER     54527338-01\nQUINN TESTER      54527338-02\nJAMIE TESTER      54527338-03\nGrp # 225719\nEff Date: 7/1/2026\nSpecialist Visit - $60\nOffice Visit - $0\nUrgent Care $50\nRx BIN 003858   PCN: A4   RxGrp RX3381\n",
+  "back": "For Members: 800-555-1685\nPharmacy Help Desk: 1 (800) 555-2009\nPrior Authorization: 1-800-555-3243\nClaims: UnitedHealthcare Claims, PO Box 88039, Dallas, TX 75201\nPayor ID: 08059\nwww.unitedhealthcare.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "UnitedHealthcare",
+    "plan_type": "POS",
+    "group_number": "225719",
+    "member_number": "54527338-01",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Jamie Tester",
+      "Morgan Tester",
+      "Quinn Tester"
+    ],
+    "copays": {
+      "specialist": 6000,
+      "primary_care": 0,
+      "urgent_care": 5000
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "A4",
+    "rx_group": "RX3381",
+    "payer_id": "08059",
+    "member_services_phone": "800-555-1685",
+    "claims_address": "UnitedHealthcare Claims, PO Box 88039, Dallas, TX 75201"
+  }
+}

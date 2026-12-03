@@ -1,0 +1,28 @@
+{
+  "front": "Northfield Mutual Health\nChoice POS\nSubscriber: Morgan Specimen\nID # RHF3072437486\nGRP: 61001108\nDependent(s): Quinn Specimen, Riley Specimen\nEffective Date 07/01/2026\nEmergency Room - $350   Specialist Visit - $75   PCP Visit: $35\nBIN 003858   PCN: A4   RXGRP RX5796\n",
+  "back": "Member Services\n(800) 555-4361\n24/7 Nurse Line: 1-800-555-4667\nMedical Claims:\nNorthfield Mutual Health Claims\nPO Box 76454\nDallas, TX 75201\nPayer ID: 46143\nwww.northfieldmutualhealth.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Northfield Mutual Health",
+    "plan_type": "POS",
+    "group_number": "61001108",
+    "member_number": "RHF3072437486",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Morgan Specimen",
+      "Quinn Specimen",
+      "Riley Specimen"
+    ],
+    "copays": {
+      "emergency": 35000,
+      "specialist": 7500,
+      "primary_care": 3500
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "A4",
+    "rx_group": "RX5796",
+    "payer_id": "46143",
+    "member_services_phone": "800-555-4361",
+    "claims_address": "Northfield Mutual Health Claims, PO Box 76454, Dallas, TX 75201"
+  }
+}

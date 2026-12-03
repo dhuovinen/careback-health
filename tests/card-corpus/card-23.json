@@ -1,0 +1,23 @@
+{
+  "front": "Guardian\nDental PPO\nMembers\nMORGAN DUMMOND    V85623277512-01\nJORDAN DUMMOND    V85623277512-02\nGroup No. 810696\nEff. Date: 2026-01-01\n",
+  "back": "Member Services: 1-800-555-4144\nSubmit claims to: PO Box 79790\nSalt Lake City, UT 84130\nPayer ID 51027\nwww.guardian.example\n",
+  "expect": {
+    "kind": "dental",
+    "insurer": "Guardian",
+    "plan_type": null,
+    "group_number": "810696",
+    "member_number": "V85623277512-01",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Jordan Dummond",
+      "Morgan Dummond"
+    ],
+    "copays": {},
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "51027",
+    "member_services_phone": "800-555-4144",
+    "claims_address": "PO Box 79790, Salt Lake City, UT 84130"
+  }
+}

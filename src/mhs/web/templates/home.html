@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, year_select, visit_row, visit_head, reason, view_switch %}
+{% block title %}Home{% endblock %}
+{% block content %}
+{% set add_url = '/uploads' if session else '/import' %}
+<section class="hero">
+  <div>
+    <h1>Care<b>Back</b></h1>
+    <p>Every visit's provider bill, insurance decision and HSA payment, checked against each other, so billing errors and overpayments don't go unseen.</p>
+  </div>
+  <div class="actions">
+    {{ year_select(report, "/") }}
+    {{ view_switch(members, view, "/?year=%s" % report.year) }}
+    <a class="btn secondary" href="/visits?year={{ report.year }}&flagged=1">Review flagged visits</a>
+  </div>
+</section>
+
+{% if start_left %}
+{% set next_step = start|rejectattr('done')|first %}
+<section class="card section onboarding" id="start" aria-labelledby="start-title">
+  <div class="onboarding-head">
+    <div>
+      <h2 id="start-title">Getting started</h2>
+      <p class="muted small flush">{{ start|length - start_left }} of {{ start|length }} done. Leave whenever you like: this list picks up where you left off.</p>
+    </div>
+    <div class="bar onboarding-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ start|length }}" aria-valuenow="{{ start|length - start_left }}" aria-label="Steps done"><span data-pct="{{ ((start|length - start_left) * 100 / start|length)|round|int }}"></span></div>
+  </div>
+  <ol class="steps">
+    {% for s in start %}
+    <li class="step {{ 'done' if s.done else ('next' if s is sameas next_step else 'todo') }}">
+      <span class="step-mark" aria-hidden="true">{{ '✓' if s.done else loop.index }}</span>
+      <div class="step-body">
+        <div class="step-title">{{ s.title }}{% if s.done %}<span class="visually-hidden"> (done)</span>{% endif %}</div>
+        {% if s is sameas next_step %}<div class="step-why">{{ s.why }}</div>{% elif not s.done %}<div class="small muted">{{ s.why }}</div>{% endif %}
+      </div>
+      {% if not s.done %}<div class="step-actions"><a class="btn small{{ ' primary' if s is sameas next_step }}" href="{{ s.href }}">{{ s.action }}{% if s is sameas next_step %} →{% endif %}</a>{% if s.alt_href %}<a class="btn small" href="{{ s.alt_href }}">{{ s.alt_action }}</a>{% endif %}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+{% if not report.visits and not report.groups %}
+<div class="card empty">
+  <h2>No visits yet</h2>
+  <p class="muted">Gather three things for each visit: the provider's bill or statement, the insurer's claim (EOB), and your HSA or card payment.
+  {% if session %}Upload them as PDFs or photos, or your HSA's export, and check what the app read.{% else %}Put them in an ingest file and import it.{% endif %}</p>
+  {% if session %}
+  <div class="actions center">
+    <a class="btn primary" href="/uploads">Upload your first documents</a>
+    <a class="btn" href="/import">Import an ingest file</a>
+  </div>
+  {% else %}
+  <a class="btn primary" href="/import">Import your first file</a>
+  {% endif %}
+</div>
+{% else %}
+
+<section id="summary" aria-label="Summary">
+  {% if view %}<p class="view-note">Showing <strong>{{ view.name }}</strong>'s visits. <a href="/household?year={{ report.year }}">The whole household</a></p>{% endif %}
+  <div class="grid tiles">
+    <div class="card tile"><div class="label">Total billed</div><div class="value">{{ totals.billed|money }}</div><div class="muted small">{{ visits|length }} visit{{ 's' if visits|length != 1 }} in {{ report.year }}</div></div>
+    <div class="card tile"><div class="label">Insurer paid</div><div class="value">{{ totals.insurer_paid|money }}</div></div>
+    <div class="card tile"><div class="label">You paid</div><div class="value">{{ totals.you_paid|money }}</div><div class="muted small">{{ "Applied to these visits" if view else "Payments to providers in %s" % report.year }}</div></div>
+    <div class="card tile accent"><div class="label">$ at stake</div><div class="value">{{ totals.at_stake|money }}</div><div class="muted small">Overpayments and bill/EOB mismatches</div></div>
+  </div>
+  <ul class="status-strip" aria-label="Visits by status">
+    {% for s in STATUS_ORDER %}
+    <li class="{{ 'zero' if not status_counts[s] }}"><a href="/visits?year={{ report.year }}&status={{ s }}">{{ badge(s) }}<strong>{{ status_counts[s] }}</strong></a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% if report.unconfirmed_relationships %}
+<div class="alert warn section">
+  {{ report.unconfirmed_relationships|length }} provider match{{ 'es' if report.unconfirmed_relationships|length != 1 }} not yet confirmed. Payments and claims are reconciled together until you confirm or reject them in <a href="/settings#relationships">Settings</a>.
+</div>
+{% endif %}
+
+<section class="card section" id="attention">
+  <h2>Needs your attention</h2>
+  {% if attention %}
+  <p class="muted small rule">Most dollars first (at stake plus still owed), then the oldest visit. A follow-up that is due, or a deadline 14 days away or nearer, comes before them.</p>
+  <ol class="queue">
+    {% for v in attention %}
+    <li>
+      <a href="/visits/{{ v.id }}">
+        <span class="q-head"><span class="provider">{{ v.provider.name }}</span>{{ badge(v.status) }}</span>
+        <span class="q-meta muted small">{{ v.visit.date|nice_date }}{% if v.member %} · {{ v.member.name }}{% endif %}</span>
+        <span class="q-why small">{{ reason(v) }}</span>
+        <span class="q-amount num">{% if v.at_stake %}<strong class="bad-ink">{{ v.at_stake|money }}</strong> at issue{% endif %}{% if v.at_stake and v.remaining %} · {% endif %}{% if v.remaining %}{{ v.remaining|money }} owed{% endif %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if attention_more > 0 %}<p class="small"><a href="/visits?year={{ report.year }}&flagged=1">{{ attention_more }} more</a></p>{% endif %}
+  {% else %}<p class="muted">Nothing needs you right now.</p>{% endif %}
+  {% if report.cases %}<p class="small"><a href="/cases">Your cases</a>: {{ report.cases|selectattr('open')|list|length }} open{% if report.recovered_lifetime %}, {{ report.recovered_lifetime|money }} recovered so far{% endif %}</p>{% endif %}
+</section>
+
+<section class="section" id="visits">
+  <div class="page-head flush-head"><h2>Visits in {{ report.year }}</h2>
+    <a class="small" href="/visits?year={{ report.year }}">All {{ visits|length }} visits</a></div>
+  {% if cards %}
+  <form class="filters" method="get" action="/visits">
+    <input type="hidden" name="year" value="{{ report.year }}">
+    <label>Status<select name="status"><option value="">All</option>{% for s in STATUS_ORDER %}<option value="{{ s }}">{{ STATUS_LABELS[s] }}</option>{% endfor %}</select></label>
+    <label>Provider<select name="provider"><option value="">All</option>{% for g in report.groups if g.visits %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select></label>
+    <label>Sort<select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+    <button class="btn">Show visits</button>
+  </form>
+  <div class="visit-rows">{{ visit_head() }}{% for v in cards %}{{ visit_row(v) }}{% endfor %}</div>
+  {% else %}<div class="card muted">No visits for {{ view.name if view else 'the household' }} in {{ report.year }}.</div>{% endif %}
+</section>
+
+<h2 class="section year-detail">The year in detail</h2>
+<div class="grid detail-grid">
+  <div class="card" id="hsa">
+    <h2>HSA{% if view %} <span class="muted small">(whole family)</span>{% endif %}</h2>
+    {% set hc = report.hsa_counts %}
+    {% set y = report.year %}
+    <ul class="kv">
+      {% for key, label, url, unit in [
+          ('unpaid', 'Unpaid, the HSA may pay', '/visits?year=%s&hsa=unpaid' % y, 'visit'),
+          ('gap', 'Insurer says you owe, but not billed or paid', '/providers?year=%s&flag=gap' % y, 'provider'),
+          ('outside_hsa', 'Paid outside the HSA — reimbursement opportunity', '/visits?year=%s&hsa=outside_hsa' % y, 'visit'),
+          ('unexplained', 'Settled by provider, no matching payment', '/visits?year=%s&hsa=unexplained' % y, 'visit'),
+          ('no_claim', 'HSA payments with no claim', '/providers?year=%s&flag=no_claim' % y, 'payment')] %}
+      <li><span>{% if hc[key] %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}
+        <span class="muted small">· {{ hc[key] }} {{ unit }}{{ 's' if hc[key] != 1 }}</span></span><strong>{{ report.totals[key]|money }}</strong></li>
+      {% endfor %}
+    </ul>
+    <p class="muted small">Flags show possible HSA opportunities; they don't confirm an expense is HSA-eligible.</p>
+    <p class="small"><a class="more" href="/tax?year={{ y }}">HSA and tax: receipt vault, contributions and the year-end summary →</a></p>
+  </div>
+  <div class="card" id="limits">
+    <h2>Plan limits {{ report.year }}</h2>
+    {% for l in limits %}
+    <div class="limit">
+      <div class="row"><span>{{ l.label }}</span><span class="num">{{ l.used|money }} of {{ l.limit.amount|money }}</span></div>
+      <div class="bar{{ ' over' if l.used > l.limit.amount }}"><span data-pct="{{ l.pct }}"></span></div>
+      {% if l.used > l.limit.amount %}<div class="small bad-ink">{{ (l.used - l.limit.amount)|money }} more than the limit: worth a closer look</div>{% endif %}
+      {% if l.note %}<div class="muted small">{{ l.note }}</div>{% endif %}
+    </div>
+    {% else %}
+    <p class="muted">No limits set for {{ report.year }}. Add your deductible and out-of-pocket maximum on <a href="/coverage?year={{ report.year }}">Coverage</a>.</p>
+    {% endfor %}
+    <p class="small"><a class="more" href="/coverage?year={{ report.year }}">Your coverage: plans, terms and claims →</a></p>
+  </div>
+{% set yb = report.buckets %}
+{% if yb %}
+  <div class="card" id="buckets">
+    <h2>Where {{ report.year }}'s billed dollars went{% if view %} <span class="muted small">(whole family)</span>{% endif %}</h2>
+    <ul class="kv">
+      {% for k, label in BUCKETS.items() if yb.get(k) %}<li><span>{{ label }}</span><span class="num {{ 'bad-ink' if k == 'unexplained' }}">{{ yb[k]|money }}</span></li>{% endfor %}
+      <li><strong>Billed</strong><strong class="num">{{ yb.values()|sum|money }}</strong></li>
+    </ul>
+    <p class="muted small">From the insurers' decisions (and self-pay bills). Visits still waiting for an EOB aren't in it yet.</p>
+  </div>
+{% endif %}
+</div>
+{% endif %}
+{% endblock %}

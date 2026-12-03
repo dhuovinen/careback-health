@@ -1,0 +1,27 @@
+{
+  "front": "Kaiser Permanente\nValue HMO\nSubscriber: TAYLOR DUMMOND   Member ID # DFJ6722107097\nGrp # 4815273\nEff. Date: 01/01/2027\nPrimary Care: $35\nEmergency - $150\nUrgent: $50\nSpecialist $50\nRxBIN 004336   RxPCN CN   RxGrp RX3262\n",
+  "back": "Questions? Call (800) 555-7349\nSend claims to: PO Box 2441\nHartford, CT 06103\nPayer ID: 35979\nwww.kaiserpermanente.example\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Kaiser Permanente",
+    "plan_type": "HMO",
+    "group_number": "4815273",
+    "member_number": "DFJ6722107097",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Taylor Dummond"
+    ],
+    "copays": {
+      "primary_care": 3500,
+      "emergency": 15000,
+      "urgent_care": 5000,
+      "specialist": 5000
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "CN",
+    "rx_group": "RX3262",
+    "payer_id": "35979",
+    "member_services_phone": "800-555-7349",
+    "claims_address": "PO Box 2441, Hartford, CT 06103"
+  }
+}

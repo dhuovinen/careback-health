@@ -1,0 +1,27 @@
+{
+  "front": "Kaiser Permanente\nOpen Access Plus POS\nName: ROBIN FAKENAME\nID # 591730503\nGrp # 79853226\nDependents: ALEX FAKENAME, MORGAN FAKENAME\nEffective Date 1/1/2026\nER - $500   PCP Visit: $25\nBIN 610502   PCN ADV   RxGrp RX9921\n",
+  "back": "Member Services (800) 555-6578\nProvider Services: 1-800-555-4958\nPrior Authorization: (800) 555-4372\nPharmacy Help Desk: (800) 555-7872\nSubmit claims to:\nKaiser Permanente\nPO Box 73093\nHartford, CT 06103\nPayer ID: 04518\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Kaiser Permanente",
+    "plan_type": "POS",
+    "group_number": "79853226",
+    "member_number": "591730503",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Alex Fakename",
+      "Morgan Fakename",
+      "Robin Fakename"
+    ],
+    "copays": {
+      "emergency": 50000,
+      "primary_care": 2500
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "ADV",
+    "rx_group": "RX9921",
+    "payer_id": "04518",
+    "member_services_phone": "800-555-6578",
+    "claims_address": "Kaiser Permanente, PO Box 73093, Hartford, CT 06103"
+  }
+}

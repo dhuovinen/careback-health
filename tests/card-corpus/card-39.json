@@ -1,0 +1,24 @@
+{
+  "front": "Bayview Dental Plan\nDental PPO\nMember: TAYLOR MOCKLEY   Member ID # 17044088\nGroup No. 12665318\nDependents: MORGAN MOCKLEY, CASEY MOCKLEY\nEff Date: 7/1/2026\n",
+  "back": "For Members\n800.555.8769\nPrior Authorization: 1 (800) 555-3994\nPharmacy Help Desk: 1 (800) 555-4805\nProvider Services: (800) 555-7717\nClaims:\nBayview Dental Plan\nPO Box 75278\nColumbus, OH 43215\nPayer ID: 79882\nwww.bayviewdentalplan.example\n",
+  "expect": {
+    "kind": "dental",
+    "insurer": "Bayview Dental Plan",
+    "plan_type": null,
+    "group_number": "12665318",
+    "member_number": "17044088",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Casey Mockley",
+      "Morgan Mockley",
+      "Taylor Mockley"
+    ],
+    "copays": {},
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "79882",
+    "member_services_phone": "800-555-8769",
+    "claims_address": "Bayview Dental Plan, PO Box 75278, Columbus, OH 43215"
+  }
+}

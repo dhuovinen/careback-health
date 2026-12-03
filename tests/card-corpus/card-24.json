@@ -1,0 +1,29 @@
+{
+  "front": "Kaiser Permanente\nChoice POS\nMember: JAMIE SAMPLE\nMember ID # 779570379\nGroup: 8118679\nDependent(s): ROBIN SAMPLE, PAT SAMPLE\nEffective Date 1/1/2026\nSpec $60   ER Visit - $350   UC $100   Primary Care - $30\n",
+  "back": "Member Services 800.555.1350\nProvider Services: (800) 555-3430\n24/7 Nurse Line: 1-800-555-2667\nPrior Authorization: 1-800-555-1762\nClaims:\nKaiser Permanente Claims\nPO Box 89156\nMadison, WI 53703\nPayer ID 74580\nwww.kaiserpermanente.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Kaiser Permanente",
+    "plan_type": "POS",
+    "group_number": "8118679",
+    "member_number": "779570379",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Jamie Sample",
+      "Pat Sample",
+      "Robin Sample"
+    ],
+    "copays": {
+      "specialist": 6000,
+      "emergency": 35000,
+      "urgent_care": 10000,
+      "primary_care": 3000
+    },
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "74580",
+    "member_services_phone": "800-555-1350",
+    "claims_address": "Kaiser Permanente Claims, PO Box 89156, Madison, WI 53703"
+  }
+}

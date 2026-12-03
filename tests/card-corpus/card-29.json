@@ -1,0 +1,27 @@
+{
+  "front": "Premera Blue Cross\nValue HMO\nMember: CASEY DUMMOND   Member ID # TKU98880127\nGRP: 46293508\nCovered Members: JAMIE DUMMOND, JORDAN DUMMOND\nEff Date: Jul 1, 2026\nSpecialist Visit $50   Emergency $350\nRxBIN 610014   RxPCN 9999   RxGrp RX2308\n",
+  "back": "Customer Care: 800-555-6957\nProvider Services: (800) 555-8344\nMedical Claims: Premera Blue Cross, PO Box 11388, Hartford, CT 06103\nPayor ID: 68774\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Premera",
+    "plan_type": "HMO",
+    "group_number": "46293508",
+    "member_number": "TKU98880127",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Casey Dummond",
+      "Jamie Dummond",
+      "Jordan Dummond"
+    ],
+    "copays": {
+      "specialist": 5000,
+      "emergency": 35000
+    },
+    "rx_bin": "610014",
+    "rx_pcn": "9999",
+    "rx_group": "RX2308",
+    "payer_id": "68774",
+    "member_services_phone": "800-555-6957",
+    "claims_address": "Premera Blue Cross, PO Box 11388, Hartford, CT 06103"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "front": "Lakeshore Health Plan\nPreferred PPO\nName: JAMIE FAKENAME\nMember ID # DNS593282603\nGroup No. 354754\nEff Date: 1/1/2027\nEmergency Room - $150\nUC - $100\nSPC - $60\nPrimary Care: $20\nRx BIN 610502   PCN: A4   Rx Group: RX6335\nPresent this card at each visit.\n",
+  "back": "Member Services\n800-555-4141\nSubmit claims to:\nLakeshore Health Plan Claims\nPO Box 36330\nSpringfield, IL 62701\nPayer ID: 77564\nwww.lakeshorehealthplan.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Lakeshore Health Plan",
+    "plan_type": "PPO",
+    "group_number": "354754",
+    "member_number": "DNS593282603",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Jamie Fakename"
+    ],
+    "copays": {
+      "emergency": 15000,
+      "urgent_care": 10000,
+      "specialist": 6000,
+      "primary_care": 2000
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "A4",
+    "rx_group": "RX6335",
+    "payer_id": "77564",
+    "member_services_phone": "800-555-4141",
+    "claims_address": "Lakeshore Health Plan Claims, PO Box 36330, Springfield, IL 62701"
+  }
+}

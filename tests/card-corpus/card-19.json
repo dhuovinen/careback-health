@@ -1,0 +1,29 @@
+{
+  "front": "Oscar Health\nChoice POS\nMember Name: JAMIE TESTER   Member ID # F69898932789\nGroup No. 27701\nDependents: ROBIN TESTER, CASEY TESTER\nEff. Date: 01/01/27\nOffice Visit - $30   SPC - $60   Emergency Room $350   Urgent $50\nRx BIN 004336   Rx PCN ADV   Rx Group: RX8331\nPossession of this card does not guarantee eligibility.\n",
+  "back": "Questions? Call 1 (800) 555-4642\nMail claims to:\nOscar Health\nPO Box 37600\nSpringfield, IL 62701\nPayer ID: 89470\nPresent this card at each visit.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Oscar Health",
+    "plan_type": "POS",
+    "group_number": "27701",
+    "member_number": "F69898932789",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Casey Tester",
+      "Jamie Tester",
+      "Robin Tester"
+    ],
+    "copays": {
+      "primary_care": 3000,
+      "specialist": 6000,
+      "emergency": 35000,
+      "urgent_care": 5000
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "ADV",
+    "rx_group": "RX8331",
+    "payer_id": "89470",
+    "member_services_phone": "800-555-4642",
+    "claims_address": "Oscar Health, PO Box 37600, Springfield, IL 62701"
+  }
+}

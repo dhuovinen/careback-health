@@ -1,0 +1,26 @@
+{
+  "front": "Aetna\nChoice Plus PPO\nName: PAT MOCKLEY\nID # 59113997788\nGRP: 3598121\nEff Date: 01/01/2027\nER - $150\nSpecialist Visit $50\nPCP Visit: $25\nRx BIN 003858   PCN: A4   RxGrp RX0612\n",
+  "back": "Customer Care: 1-800-555-1857\n24/7 Nurse Line: 800-555-2106\nSubmit claims to: Aetna Claims, PO Box 89367, Salt Lake City, UT 84130\nPayor ID: 14325\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Aetna",
+    "plan_type": "PPO",
+    "group_number": "3598121",
+    "member_number": "59113997788",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Pat Mockley"
+    ],
+    "copays": {
+      "emergency": 15000,
+      "specialist": 5000,
+      "primary_care": 2500
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "A4",
+    "rx_group": "RX0612",
+    "payer_id": "14325",
+    "member_services_phone": "800-555-1857",
+    "claims_address": "Aetna Claims, PO Box 89367, Salt Lake City, UT 84130"
+  }
+}

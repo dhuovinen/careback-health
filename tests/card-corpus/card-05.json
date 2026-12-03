@@ -1,0 +1,27 @@
+{
+  "front": "Blue Cross Blue Shield\nChoice POS\nName: RILEY SPECIMEN\nMember ID: 965133361\nGroup No. 19457365\nCovered Members: QUINN SPECIMEN\nEffective Date 7/1/2027\nUC $50   Emergency $250   PCP - $35\nRxBIN 004336   PCN CN   RxGrp RX4529\nPresent this card at each visit.\n",
+  "back": "",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Blue Cross Blue Shield",
+    "plan_type": "POS",
+    "group_number": "19457365",
+    "member_number": "965133361",
+    "effective_date": "2027-07-01",
+    "people": [
+      "Quinn Specimen",
+      "Riley Specimen"
+    ],
+    "copays": {
+      "urgent_care": 5000,
+      "emergency": 25000,
+      "primary_care": 3500
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "CN",
+    "rx_group": "RX4529",
+    "payer_id": null,
+    "member_services_phone": null,
+    "claims_address": null
+  }
+}

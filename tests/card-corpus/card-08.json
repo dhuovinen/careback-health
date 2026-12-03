@@ -1,0 +1,30 @@
+{
+  "front": "Cedar Valley Health\nValue HMO\nMembers\nJORDAN SAMPLE     TXX19997876362-01\nALEX SAMPLE       TXX19997876362-02\nTAYLOR SAMPLE     TXX19997876362-03\nAVERY SAMPLE      TXX19997876362-04\nGRP: 19896325\nEff. Date: Jul 1, 2026\nSpec - $75\nOffice Visit $0\nUrgent $100\nEmergency: $250\nBIN 004336   Rx PCN MEDADV   RXGRP RX9586\n",
+  "back": "Member Services: (800) 555-4833\nClaims: Cedar Valley Health Claims, PO Box 58139, Madison, WI 53703\nEDI Payer ID: 69027\nwww.cedarvalleyhealth.example\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Cedar Valley Health",
+    "plan_type": "HMO",
+    "group_number": "19896325",
+    "member_number": "TXX19997876362-01",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Alex Sample",
+      "Avery Sample",
+      "Jordan Sample",
+      "Taylor Sample"
+    ],
+    "copays": {
+      "specialist": 7500,
+      "primary_care": 0,
+      "urgent_care": 10000,
+      "emergency": 25000
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX9586",
+    "payer_id": "69027",
+    "member_services_phone": "800-555-4833",
+    "claims_address": "Cedar Valley Health Claims, PO Box 58139, Madison, WI 53703"
+  }
+}

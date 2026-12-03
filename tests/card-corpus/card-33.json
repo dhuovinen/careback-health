@@ -1,0 +1,30 @@
+{
+  "front": "Oscar Health\nChoice Plus PPO\nName              ID Number\nPat Example       ZRD39898636-01\nAvery Example     ZRD39898636-02\nRobin Example     ZRD39898636-03\nQuinn Example     ZRD39898636-04\nGRP: 5511048\nEffective: 01/01/27\nSpecialist: $40\nUC $100\nER - $250\nPrimary Care: $30\nBIN 610502\nPCN: A4\nRxGrp RX9675\n",
+  "back": "",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Oscar Health",
+    "plan_type": "PPO",
+    "group_number": "5511048",
+    "member_number": "ZRD39898636-01",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Avery Example",
+      "Pat Example",
+      "Quinn Example",
+      "Robin Example"
+    ],
+    "copays": {
+      "specialist": 4000,
+      "urgent_care": 10000,
+      "emergency": 25000,
+      "primary_care": 3000
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "A4",
+    "rx_group": "RX9675",
+    "payer_id": null,
+    "member_services_phone": null,
+    "claims_address": null
+  }
+}

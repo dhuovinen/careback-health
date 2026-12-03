@@ -1,0 +1,28 @@
+{
+  "front": "Anthem Blue Cross\nPreferred PPO\nName: JORDAN SAMPLE   ID # TVS03570026\nGroup No. 96631335\nDependents: DREW SAMPLE, AVERY SAMPLE\nEffective: 2026-07-01\nEmergency - $500\nSpec $40\nUC - $75\nBIN: 610502\nPCN 9999\nRxGrp RX5269\n",
+  "back": "Member Services\n1-800-555-4746\nPharmacy Help Desk: 1 (800) 555-7165\nPrior Authorization: 800-555-8928\nSend claims to:\nAnthem Blue Cross Claims\nPO Box 13984\nSpringfield, IL 62701\nElectronic Payer ID: 36994\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Anthem",
+    "plan_type": "PPO",
+    "group_number": "96631335",
+    "member_number": "TVS03570026",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Avery Sample",
+      "Drew Sample",
+      "Jordan Sample"
+    ],
+    "copays": {
+      "emergency": 50000,
+      "specialist": 4000,
+      "urgent_care": 7500
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "9999",
+    "rx_group": "RX5269",
+    "payer_id": "36994",
+    "member_services_phone": "800-555-4746",
+    "claims_address": "Anthem Blue Cross Claims, PO Box 13984, Springfield, IL 62701"
+  }
+}

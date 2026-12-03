@@ -1,0 +1,420 @@
+<title>Visit Page Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the visit-page design for the owner, revised after the critique, in CareBack's own system
+   IDEA the Advocate's Desk: verdict and pay advice first, each finding with its party and action, then the EOB as the measure with the bill and payment beside it
+   PICTURE the full visit page mock-up for one fictional visit, then its other states working
+   COLOUR CareBack tokens: app ground, white surfaces, Advocate Blue for action, red pen for findings, good green, amber for balances
+   TYPE Manrope for headings and figures, DM Sans for reading
+   LAYOUT title and decisions across the top; the visit page full width; states, list, rules and research as bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f9,#131d2d);--surface:light-dark(#fff,#182334);--band:light-dark(#f2f5fb,#1d2e4d);
+--ink:light-dark(#151f30,#f6f9fc);--muted:light-dark(#58616f,#adb5c1);--line:light-dark(#d9dee7,#2f3b4f);--edge:light-dark(#6e7787,#7a889c);
+--blue:light-dark(#1a5cdf,#7ea8ff);--blue-ink:light-dark(#fff,#0b1a36);--tint:light-dark(#e5efff,#1d2e4d);
+--bad:light-dark(#b42318,#ff8a80);--bad-w:light-dark(#fdecea,#3a1d1b);
+--good:light-dark(#1a7f37,#6fd38a);--good-w:light-dark(#e7f5ea,#17301f);
+--idle:light-dark(#5b6673,#9aa6b2);--idle-w:light-dark(#eef0f3,#26303b);
+--warn:light-dark(#9a5b00,#ffc266);--warn-w:light-dark(#fff4e0,#3a2c12);
+--f:"DM Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--d:Manrope,"DM Sans",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;margin:0}
+::selection{background:var(--tint);color:var(--ink)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--d);line-height:1.15;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.h-small{font-size:17px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+code{font-size:14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
+.band.alt{background:var(--band)}
+.num{font-family:var(--d);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}.small{font-size:14px}.flush{margin:0}.gap-t{margin-top:22px}.gap-t2{margin-top:28px}
+.lede{font-size:18px;max-width:66ch;margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.decided{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:16px 18px}
+.decided ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.decided li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.decided svg{color:var(--good);margin-top:3px}
+.pitch{font-size:17px;max-width:72ch;color:var(--muted);margin:8px 0 20px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+/* the mock visit page */
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:7px;box-shadow:0 1px 2px rgba(16,24,40,.06);padding:clamp(16px,2.4vw,28px)}
+.crumbs{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.crumbs a{display:inline-flex;align-items:center}
+.mhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.mhead h3{font-size:24px;font-weight:800;margin:0}
+.state .mhead h3{font-size:20px}
+.badge{font:600 13px var(--f);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.b-bad{background:var(--bad-w);color:var(--bad)}.b-good{background:var(--good-w);color:var(--good)}.b-idle{background:var(--idle-w);color:var(--idle)}.b-warn{background:var(--warn-w);color:var(--warn)}
+.say{font-family:var(--d);font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.35;margin:14px 0 8px;max-width:64ch}
+.say .red{color:var(--bad)}
+.pay{display:flex;gap:10px;align-items:flex-start;font-size:16px;max-width:72ch;margin:0 0 18px;padding:10px 12px;border-radius:6px;background:var(--band)}
+.pay b{white-space:nowrap}
+.act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 15px var(--f);border-radius:5px;padding:9px 16px;border:1px solid var(--edge);background:var(--surface);color:var(--ink);min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.btn.sm{font-size:14px;padding:6px 12px;min-height:36px}
+.btn:hover{filter:brightness(.97)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;align-items:center;min-height:28px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* findings */
+.findings{border:1px solid var(--line);border-radius:7px;margin-bottom:18px}
+.finding{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 16px;border-top:1px solid var(--line)}
+.finding:first-child{border-top:0}
+.finding .chip{display:inline-block;font:600 13px var(--f);border-radius:6px;padding:2px 8px;background:var(--bad-w);color:var(--bad);white-space:nowrap}
+.finding>div:first-child b{display:block;margin-top:6px;font-family:var(--d)}
+.finding .amt{font-size:20px;color:var(--bad);text-align:right}
+.finding .detail{grid-column:1/3;font-size:15px;color:var(--muted)}
+.finding .act{grid-column:1/3;margin-top:6px}
+.closebox summary{list-style:none;cursor:pointer;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:15px;display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+.closebox summary::-webkit-details-marker{display:none}
+.closebox[open]{flex-basis:100%}
+.closebox .inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 0}
+.closed{grid-column:1/3;font-size:15px;color:var(--muted)}
+/* cards */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doc{border:1px solid var(--line);border-radius:7px;padding:14px 16px 12px;background:var(--surface);min-height:210px;display:flex;flex-direction:column}
+.doc.yard{border-color:var(--edge)}
+.doc.bad{border:2px solid var(--bad)}
+.doc.none{border:1.5px dashed var(--edge);background:var(--idle-w)}
+.dochead{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 10px;flex-wrap:wrap}
+.kind{font:600 15px var(--f)}
+.sub{display:block;font:400 13px var(--f);color:var(--muted)}
+.mark{display:inline-flex;align-items:center;gap:5px;font:700 13px var(--f);padding:3px 9px 3px 6px;border-radius:999px;white-space:nowrap}
+.m-ok{background:var(--good-w);color:var(--good)}.m-x{background:var(--bad-w);color:var(--bad)}.m-wait{background:var(--surface);color:var(--idle);border:1px solid var(--edge)}.m-warn{background:var(--warn-w);color:var(--warn)}
+.big{font-size:30px;margin:8px 0 0}
+.what{font-size:15px;color:var(--muted)}
+.doc dl{margin:12px 0 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}
+.doc dd{margin:0;text-align:right}
+.doc dd.bad{color:var(--bad)}
+.doc .foot{margin-top:auto;padding-top:10px}
+.empty{margin:auto 0;padding-block:10px;text-align:center}
+.empty b{display:block;font:800 21px var(--d);color:var(--idle)}
+.empty span{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.empty .act{justify-content:center;margin-top:12px}
+.ask{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.ask p{margin-bottom:8px}
+/* the gap */
+.why{margin-top:16px;border:1px solid var(--line);border-radius:7px;padding:16px 18px}
+.why h4{font:700 17px var(--d);margin:0 0 4px}
+.ruler{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 92px;gap:12px 14px;align-items:center;margin-top:14px}
+.ruler .lab{font-size:15px}.ruler .lab small{display:block;color:var(--muted);font-size:13px}
+.ruler svg{width:100%;height:28px;display:block;overflow:visible}
+.ruler .v{text-align:right;font-size:17px}
+.ruler .v.bad{color:var(--bad)}
+.r-ink{fill:var(--ink);opacity:.8}.r-good{fill:var(--good)}.r-over{fill:url(#hatch);stroke:var(--bad);stroke-width:2;vector-effect:non-scaling-stroke}
+.r-line{stroke:var(--good);stroke-width:2;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.rulecap{grid-column:2/4;font-size:13px;color:var(--good);font-weight:600}
+.split{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:8px 0 10px}
+.k1{background:var(--idle)}.k2{background:var(--blue)}.k3{background:var(--ink)}
+.sw1{flex:210}.sw2{flex:212}.sw3{flex:198}
+.key{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:15px;max-width:420px;margin:0}
+.key i{width:14px;height:14px;border-radius:3px;display:block}
+.key dd{margin:0;text-align:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* folded detail */
+.fold{margin-top:20px;border:1px solid var(--line);border-radius:7px}
+.foldbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 12px 4px 16px;border-bottom:1px solid var(--line)}
+.fold details{border-top:1px solid var(--line)}
+.fold details:first-of-type{border-top:0}
+.fold summary{padding:10px 16px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.fold summary span{font-weight:400;color:var(--muted);font-size:14px}
+.fold .body{padding:0 16px 14px;font-size:15px;color:var(--muted)}
+.lines{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink)}
+.lines th,.lines td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.lines th{color:var(--muted);font-weight:600;font-size:14px}
+.lines .r{text-align:right}
+.lines .diff{color:var(--bad)}
+/* list */
+.rows{border:1px solid var(--line);border-radius:7px;background:var(--surface);overflow:hidden}
+.vr{display:grid;grid-template-columns:70px minmax(0,1fr) 130px 90px 170px;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
+.vr:first-child{border-top:0}
+.vr.h{font-size:13px;color:var(--muted);font-weight:600;padding-block:8px}
+.vr .amt{text-align:right}
+.vr .amt.bad{color:var(--bad)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.dot .ico{width:13px;height:13px;stroke-width:3}
+.d-ok{background:var(--good);color:var(--surface)}.d-x{background:var(--bad);color:var(--surface)}.d-wait{border:2px dashed var(--edge)}.d-on{border:2px solid var(--idle);color:var(--idle)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+/* tables and boxes */
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--line)}
+.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-weight:600;color:var(--muted);font-size:14px}
+.t tr:last-child td{border-bottom:0}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:18px 20px}
+.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
+.src{padding-left:18px;margin-top:14px}.src li{margin-bottom:8px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
+.fict{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.top,.rec{grid-template-columns:1fr}.cols{grid-template-columns:1fr;gap:16px}
+.btn,.btn.sm{min-height:44px}.link,.crumbs a,.closebox summary{min-height:44px}
+.tri{grid-template-columns:1fr}.doc{min-height:0}
+.vr{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.vr.h{display:none}.vr .d{grid-row:2}.vr .dots{grid-row:2;justify-self:end}.vr .amt{grid-row:1;grid-column:2}.vr .st{grid-column:1/3}}
+@media(max-width:600px){.ruler{grid-template-columns:1fr 84px}.ruler .lab{grid-column:1/3}.ruler svg{grid-column:1/2}.rulecap{grid-column:1/3}
+.finding .amt{font-size:18px}}
+</style>
+
+<svg width="0" height="0" class="sr" aria-hidden="true">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--bad-w)"/><rect width="3" height="7" fill="var(--bad)"/></pattern></defs>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="dash" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></symbol>
+</svg>
+
+<header class="band">
+<div class="wrap top">
+<div>
+<h1>The visit page, put together</h1>
+<p class="lede">Revised after the critique. Every visit now answers "should I pay?" right under the verdict. Each finding has its own row with its amount, who to ask and how to close it. The three cards follow, with the EOB first as the measure. "Line by line" opens by itself when a line differs. The Visits list shows four steps with a check or X inside each.</p>
+</div>
+<div class="decided"><h2 class="h-small">Decided</h2><ul>
+<li><svg class="ico" aria-hidden="true"><use href="#ok"/></svg><span>The EOB is what the others are checked against, and its card comes first.</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#ok"/></svg><span>A missing record says <b>"Not on file yet"</b>.</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#ok"/></svg><span>Cards with a green check still show their figures.</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#ok"/></svg><span>No EOB: <b>Upload the EOB</b> is the main action; <b>No insurance claim for this visit</b> sits under it.</span></li>
+<li><svg class="ico" aria-hidden="true"><use href="#ok"/></svg><span>Open what matters; list steps carry a check or X.</span></li>
+</ul></div>
+</div>
+</header>
+
+<section class="band alt" id="visit">
+<div class="wrap">
+<h2>A visit with a problem</h2>
+<p class="pitch">The verdict names the documents and the amount. The line under it says what to pay. The finding row holds the one blue action and the close, the X sits on the record that's off, and "Line by line" is open because two lines differ.</p>
+
+<article class="mock" aria-label="Mock-up: the visit page with a discrepancy">
+<div class="crumbs"><a href="#visit">← Visits</a><span><a href="#visit">Older</a> · <a href="#visit">Newer</a></span></div>
+<div class="mhead"><div><h3>Riverview Family Medicine</h3><div class="muted small">October 14, 2026 · Office visit · Alex</div></div><span class="badge b-bad">Discrepancy found</span></div>
+<p class="say">The bill asks for $348.00, but your insurer says you owe $198.00. <span class="red">$150.00 is worth a closer look.</span></p>
+<p class="pay"><svg class="ico" aria-hidden="true"><use href="#wallet"/></svg><span><b>Should I pay?</b> You've paid the $198.00 the EOB says you owe. You can hold the other $150.00 while you ask.</span></p>
+
+<div class="findings">
+<div class="finding" data-finding>
+<div><span class="chip">Missed adjustment</span><b>Against the bill, ask Riverview</b></div><div class="num amt">$150.00</div>
+<div class="detail">The bill took $60.00 of the $210.00 plan discount off the charge.</div>
+<div class="act" data-open><button class="btn p">Ask Riverview about $150.00</button>
+<details class="closebox"><summary>Close this finding</summary><div class="inner"><span class="small muted">Was it a real problem?</span><button class="btn sm" data-verdict="It was a real problem">It was a real problem</button><button class="btn sm" data-verdict="It was wrong">It was wrong</button></div></details></div>
+<div class="closed" data-closed hidden role="status"><span data-said></span> <button class="link" data-reopen>Reopen</button></div>
+</div>
+</div>
+
+<div class="tri">
+<div class="doc yard">
+<div class="dochead"><span class="kind">Insurer's EOB<span class="sub">The others are checked against this</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Adds up</span></div>
+<span class="num big">$198.00</span><span class="what">you owe, Oct 24</span>
+<dl><dt>Charged</dt><dd class="num">$620.00</dd><dt>Plan discount</dt><dd class="num">$210.00</dd><dt>Insurer paid</dt><dd class="num">$212.00</dd></dl>
+<div class="foot"><a class="link" href="#visit">View the EOB</a></div>
+</div>
+<div class="doc bad">
+<div class="dochead"><span class="kind">Provider bill<span class="sub">Statement, Oct 28</span></span><span class="mark m-x"><svg class="ico" aria-hidden="true"><use href="#x"/></svg>Doesn't agree</span></div>
+<span class="num big">$348.00</span><span class="what">asked of you</span>
+<dl><dt>Charged</dt><dd class="num">$620.00</dd><dt>Discount works out to</dt><dd class="num bad">$60.00</dd><dt>Insurer paid</dt><dd class="num">$212.00</dd></dl>
+<div class="foot"><a class="link" href="#visit">View the bill</a></div>
+</div>
+<div class="doc">
+<div class="dochead"><span class="kind">HSA payment<span class="sub">1 payment, Oct 30</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Agrees</span></div>
+<span class="num big">$198.00</span><span class="what">paid from your HSA</span>
+<dl><dt>You owe per EOB</dt><dd class="num">$198.00</dd><dt>Still owed per EOB</dt><dd class="num">$0.00</dd></dl>
+<div class="foot"><a class="link" href="#visit">View the receipt</a></div>
+</div>
+</div>
+
+<div class="why">
+<h4>Why $150.00</h4>
+<p class="small muted flush">All three should end at the green line, what the EOB says you owe. The bill runs past it.</p>
+<div class="ruler">
+<div class="lab">Insurer says you owe<small>EOB, Oct 24</small></div>
+<svg viewBox="0 0 348 28" preserveAspectRatio="none" role="img" aria-label="$198.00, the green line"><rect class="r-ink" x="0" y="4" width="198" height="20" rx="3"/><line class="r-line" x1="198" y1="0" x2="198" y2="28"/></svg>
+<div class="v num">$198.00</div>
+<div class="lab">Provider bill asks<small>Bill, Oct 28</small></div>
+<svg viewBox="0 0 348 28" preserveAspectRatio="none" role="img" aria-label="$348.00, which runs $150.00 past the green line"><rect class="r-ink" x="0" y="4" width="198" height="20" rx="3"/><rect class="r-over" x="198" y="5" width="149" height="18"/><line class="r-line" x1="198" y1="0" x2="198" y2="28"/></svg>
+<div class="v num bad">$348.00</div>
+<div class="lab">You paid<small>HSA, Oct 30</small></div>
+<svg viewBox="0 0 348 28" preserveAspectRatio="none" role="img" aria-label="$198.00, at the green line"><rect class="r-good" x="0" y="4" width="198" height="20" rx="3"/><line class="r-line" x1="198" y1="0" x2="198" y2="28"/></svg>
+<div class="v num">$198.00</div>
+<div class="rulecap">Green line: what you owe per the EOB</div>
+</div>
+<div class="gap-t"><b class="small">Where the $620.00 charge went, per the EOB</b>
+<div class="split" aria-hidden="true"><i class="k1 sw1"></i><i class="k2 sw2"></i><i class="k3 sw3"></i></div>
+<dl class="key"><i class="k1"></i><dt>Plan discount</dt><dd class="num">$210.00</dd><i class="k2"></i><dt>Insurer paid</dt><dd class="num">$212.00</dd><i class="k3"></i><dt>Your share</dt><dd class="num">$198.00</dd></dl></div>
+</div>
+
+<div class="fold">
+<div class="foldbar"><b>More about this visit</b><button class="link" data-openall>Open all</button></div>
+<details open><summary>Line by line <span>2 lines, both differ</span></summary><div class="body scroll">
+<table class="lines"><tr><th>Code</th><th>Service</th><th class="r">Per EOB</th><th class="r">Bill asks</th></tr>
+<tr><td>99213</td><td>Office visit</td><td class="r num">$120.00</td><td class="r num diff">$210.00</td></tr>
+<tr><td>80053</td><td>Blood panel</td><td class="r num">$78.00</td><td class="r num diff">$138.00</td></tr></table></div></details>
+<details><summary>Who pays what <span>$198.00 paid</span></summary><div class="body">Payments applied and where your share stands, as today.</div></details>
+<details><summary>HSA and tax <span>Likely qualified</span></summary><div class="body">Today's HSA and tax block, with its disclaimer.</div></details>
+<details><summary>Documents <span>3 on file</span></summary><div class="body">Each document, its match, and move or confirm.</div></details>
+<details><summary>Case history <span>None yet</span></summary><div class="body">Cases and the contact log.</div></details>
+</div>
+</article>
+</div>
+</section>
+
+<section class="band" id="states">
+<div class="wrap">
+<h2>The other states</h2>
+<p class="pitch">The same layout for every status. Try the Northside card: <b>No insurance claim for this visit</b> sits under the upload.</p>
+
+<article class="mock state" aria-label="Mock-up: a visit where everything agrees">
+<div class="mhead"><div><h3>Lakeside Dermatology</h3><div class="muted small">September 3, 2026 · Office visit · Sam</div></div><span class="badge b-good">Complete</span></div>
+<p class="say">Everything agrees at $85.00.</p>
+<p class="pay"><svg class="ico" aria-hidden="true"><use href="#wallet"/></svg><span><b>Should I pay?</b> No. It's paid in full.</span></p>
+<div class="tri">
+<div class="doc yard"><div class="dochead"><span class="kind">Insurer's EOB<span class="sub">The others are checked against this</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Adds up</span></div><span class="num big">$85.00</span><span class="what">you owe, Sep 15</span><dl><dt>Charged</dt><dd class="num">$240.00</dd><dt>Plan discount</dt><dd class="num">$95.00</dd><dt>Insurer paid</dt><dd class="num">$60.00</dd></dl><div class="foot"><a class="link" href="#states">View the EOB</a></div></div>
+<div class="doc"><div class="dochead"><span class="kind">Provider bill<span class="sub">Statement, Sep 22</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Agrees</span></div><span class="num big">$85.00</span><span class="what">asked of you</span><dl><dt>Charged</dt><dd class="num">$240.00</dd><dt>Discount works out to</dt><dd class="num">$95.00</dd><dt>Insurer paid</dt><dd class="num">$60.00</dd></dl><div class="foot"><a class="link" href="#states">View the bill</a></div></div>
+<div class="doc"><div class="dochead"><span class="kind">HSA payment<span class="sub">1 payment, Sep 25</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Agrees</span></div><span class="num big">$85.00</span><span class="what">paid from your HSA</span><dl><dt>You owe per EOB</dt><dd class="num">$85.00</dd><dt>Still owed per EOB</dt><dd class="num">$0.00</dd></dl><div class="foot"><a class="link" href="#states">View the receipt</a></div></div>
+</div>
+</article>
+
+<article class="mock state gap-t" id="northside" aria-label="Mock-up: a visit waiting for its EOB">
+<div class="mhead"><div><h3>Northside Imaging</h3><div class="muted small">November 18, 2026 · Imaging · Alex</div></div><span class="badge b-idle" data-a>Awaiting EOB</span><span class="badge b-warn" data-b hidden>Balance outstanding</span></div>
+<div role="status">
+<p class="say" data-a>The bill is here, but your insurer hasn't decided yet.</p>
+<p class="pay" data-a><svg class="ico" aria-hidden="true"><use href="#wallet"/></svg><span><b>Should I pay?</b> Not yet. Wait for the EOB to say what you owe; the bill may come down.</span></p>
+<p class="say" data-b hidden>No insurance claim. The bill adds up to $240.00.</p>
+<p class="pay" data-b hidden><svg class="ico" aria-hidden="true"><use href="#wallet"/></svg><span><b>Should I pay?</b> Nothing is paid yet. If the bill looks right to you, $240.00 is due to Northside.</span></p>
+</div>
+<div class="tri">
+<div class="doc none" data-a>
+<div class="dochead"><span class="kind">Insurer's EOB<span class="sub">The others are checked against this</span></span></div>
+<div class="empty"><b>Not on file yet</b><span>Expected by Dec 18. We'll remind you then.</span>
+<div class="act"><button class="btn p">Upload the EOB</button></div>
+<div class="act"><button class="link" id="noclaim" aria-expanded="false" aria-controls="ask">No insurance claim for this visit</button></div></div>
+<div class="ask" id="ask" hidden><p>CareBack will stop waiting for an EOB and check the bill on its own. Use this if you paid yourself or the visit isn't covered.</p><div class="act"><button class="btn sm" id="yes">No claim for this visit</button><button class="btn sm" id="cancel">Cancel</button></div></div>
+</div>
+<div class="doc" data-b hidden>
+<div class="dochead"><span class="kind">Insurer's EOB</span><span class="mark m-wait"><svg class="ico" aria-hidden="true"><use href="#dash"/></svg>No claim</span></div>
+<div class="empty"><b>No insurance claim</b><span>You said this visit is self-pay. The bill is checked on its own.</span><div class="act"><button class="link" id="undo">Undo</button></div></div>
+</div>
+<div class="doc">
+<div class="dochead"><span class="kind">Provider bill<span class="sub">Statement, Nov 26</span></span><span class="mark m-wait" data-a><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>Can't check yet</span><span class="mark m-ok" data-b hidden><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Adds up</span></div>
+<span class="num big">$240.00</span><span class="what">asked of you</span>
+<dl><dt>Charged</dt><dd class="num">$410.00</dd><dt>Adjustments</dt><dd class="num">$170.00</dd></dl>
+<div class="foot"><a class="link" href="#northside">View the bill</a></div>
+</div>
+<div class="doc none">
+<div class="dochead"><span class="kind">HSA payment</span></div>
+<div class="empty"><b>Not on file yet</b><span data-a>Nothing to pay until the EOB says how much.</span><span data-b hidden>$240.00 still owed.</span></div>
+</div>
+</div>
+</article>
+
+<article class="mock state gap-t" aria-label="Mock-up: a visit with two findings">
+<div class="mhead"><div><h3>Summit Orthopedics</h3><div class="muted small">July 9, 2026 · Office visit and X-ray · Jordan</div></div><span class="badge b-bad">Discrepancy found</span></div>
+<p class="say">Two things are worth a closer look, <span class="red">$135.00 in all</span>: a charge that looks billed twice, and coinsurance that differs from your plan.</p>
+<p class="pay"><svg class="ico" aria-hidden="true"><use href="#wallet"/></svg><span><b>Should I pay?</b> You've paid the $160.00 the EOB says you owe. You can hold the $95.00 the bill adds while you ask.</span></p>
+<div class="findings">
+<div class="finding"><div><span class="chip">Duplicate charge</span><b>Against the bill, ask Summit</b></div><div class="num amt">$95.00</div><div class="detail">X-ray (73030) appears twice on the bill and once on the EOB.</div><div class="act"><button class="btn p">Ask Summit about $95.00</button><details class="closebox"><summary>Close this finding</summary><div class="inner"><button class="btn sm">It was a real problem</button><button class="btn sm">It was wrong</button></div></details></div></div>
+<div class="finding"><div><span class="chip">Cost sharing differs from your plan</span><b>Against the EOB, ask your insurer</b></div><div class="num amt">$40.00</div><div class="detail">Your plan says 20% coinsurance; this EOB used 30% on $400.00 allowed.</div><div class="act"><button class="btn">Ask your insurer about $40.00</button><a class="link" href="#states">Compare on Coverage</a></div></div>
+</div>
+<div class="tri">
+<div class="doc bad"><div class="dochead"><span class="kind">Insurer's EOB<span class="sub">The others are checked against this</span></span><span class="mark m-x"><svg class="ico" aria-hidden="true"><use href="#x"/></svg>Differs from plan</span></div><span class="num big">$160.00</span><span class="what">you owe, Jul 20</span><dl><dt>Allowed</dt><dd class="num">$400.00</dd><dt>Coinsurance</dt><dd class="num bad">30%</dd><dt>Insurer paid</dt><dd class="num">$240.00</dd></dl><div class="foot"><a class="link" href="#states">View the EOB</a></div></div>
+<div class="doc bad"><div class="dochead"><span class="kind">Provider bill<span class="sub">Statement, Jul 28</span></span><span class="mark m-x"><svg class="ico" aria-hidden="true"><use href="#x"/></svg>Doesn't agree</span></div><span class="num big">$255.00</span><span class="what">asked of you</span><dl><dt>Lines</dt><dd class="num">4</dd><dt>On the EOB</dt><dd class="num">3</dd></dl><div class="foot"><a class="link" href="#states">View the bill</a></div></div>
+<div class="doc"><div class="dochead"><span class="kind">HSA payment<span class="sub">1 payment, Jul 25</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Agrees</span></div><span class="num big">$160.00</span><span class="what">paid from your HSA</span><dl><dt>You owe per EOB</dt><dd class="num">$160.00</dd><dt>Still owed per EOB</dt><dd class="num">$0.00</dd></dl><div class="foot"><a class="link" href="#states">View the receipt</a></div></div>
+</div>
+</article>
+
+<article class="mock state gap-t" aria-label="Mock-up: a visit paid twice">
+<div class="mhead"><div><h3>Harbor Physical Therapy</h3><div class="muted small">August 12, 2026 · Therapy · Jordan</div></div><span class="badge b-bad">Discrepancy found</span></div>
+<p class="say">Two HSA payments of $64.00 look like the same charge. <span class="red">$64.00 is worth a closer look.</span></p>
+<p class="pay"><svg class="ico" aria-hidden="true"><use href="#wallet"/></svg><span><b>Should I pay?</b> No more. Ask Harbor whether one payment should go back to your HSA.</span></p>
+<div class="findings"><div class="finding"><div><span class="chip">Overpayment</span><b>Against the payments, ask Harbor</b></div><div class="num amt">$64.00</div><div class="detail">Paid Sep 2 and Sep 9; the EOB says you owe $64.00 once.</div><div class="act"><button class="btn p">Ask Harbor about $64.00</button><details class="closebox"><summary>Close this finding</summary><div class="inner"><button class="btn sm">It was a real problem</button><button class="btn sm">It was wrong</button></div></details></div></div></div>
+<div class="tri">
+<div class="doc yard"><div class="dochead"><span class="kind">Insurer's EOB<span class="sub">The others are checked against this</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Adds up</span></div><span class="num big">$64.00</span><span class="what">you owe, Aug 21</span><dl><dt>Charged</dt><dd class="num">$180.00</dd><dt>Plan discount</dt><dd class="num">$52.00</dd><dt>Insurer paid</dt><dd class="num">$64.00</dd></dl><div class="foot"><a class="link" href="#states">View the EOB</a></div></div>
+<div class="doc"><div class="dochead"><span class="kind">Provider bill<span class="sub">Statement, Aug 28</span></span><span class="mark m-ok"><svg class="ico" aria-hidden="true"><use href="#ok"/></svg>Agrees</span></div><span class="num big">$64.00</span><span class="what">asked of you</span><dl><dt>Charged</dt><dd class="num">$180.00</dd><dt>Discount works out to</dt><dd class="num">$52.00</dd><dt>Insurer paid</dt><dd class="num">$64.00</dd></dl><div class="foot"><a class="link" href="#states">View the bill</a></div></div>
+<div class="doc bad"><div class="dochead"><span class="kind">HSA payment<span class="sub">2 payments, Sep 2 and 9</span></span><span class="mark m-x"><svg class="ico" aria-hidden="true"><use href="#x"/></svg>Doesn't agree</span></div><span class="num big">$128.00</span><span class="what">paid from your HSA</span><dl><dt>You owe per EOB</dt><dd class="num">$64.00</dd><dt>Paid over</dt><dd class="num bad">$64.00</dd></dl><div class="foot"><a class="link" href="#states">View the receipts</a></div></div>
+</div>
+</article>
+
+<div class="rec gap-t2">
+<div class="box"><h3>No insurance vs self-pay: one choice, not two</h3>
+<ul><li><b>They do the same thing.</b> CareBack already has this as <code>payment_path: self_pay</code>. Either way it stops waiting for an EOB and checks the bill on its own.</li>
+<li><b>It sits under the upload, not instead of it.</b> The main action on an empty EOB card is "Upload the EOB", so the safe path is the obvious one.</li>
+<li><b>A link that asks to confirm, with Undo.</b> Afterwards the page says "the bill adds up to $240.00", not "you owe".</li></ul>
+<p class="small muted flush">No new data and no change to <code>core/</code>: it posts to the existing payment-path route.</p></div>
+<div class="box"><h3>What each card can say</h3>
+<div class="scroll"><table class="t small">
+<tr><th>Card</th><th>Marks</th></tr>
+<tr><td>EOB</td><td>Adds up · Doesn't add up · Differs from plan · Not on file yet · No claim</td></tr>
+<tr><td>Bill</td><td>Agrees · Doesn't agree · Can't check yet · Not on file yet · Adds up (no claim)</td></tr>
+<tr><td>Payment</td><td>Agrees · Doesn't agree · Still owed $X (amber) · Not on file yet</td></tr>
+</table></div>
+<p class="small muted flush gap-t">Findings with no single card (network status, repeat service, over the estimate, claim not filed) get a finding row and no card X. Paid less than owed is amber: a balance, not a finding. Several bills or EOB versions stack in one card with a count.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="list">
+<div class="wrap">
+<h2>The Visits list</h2>
+<p class="pitch">Four steps in the card order (EOB, bill, paid, settled), each with a check, an X or an empty ring. The amount at issue and the status in words sit beside them.</p>
+<div class="rows">
+<div class="vr h"><span>Date</span><span>Visit</span><span>EOB · Bill · Paid · Settled</span><span class="amt">At issue</span><span>Status</span></div>
+<div class="vr"><span class="num small d">Nov 18</span><span><b>Northside Imaging</b><br><span class="small muted">Waiting for the EOB, expected by Dec 18</span></span><span class="dots" role="img" aria-label="EOB not on file yet, bill on file but can't be checked, not paid, not settled"><span class="dot d-wait"></span><span class="dot d-on"><svg class="ico"><use href="#clock"/></svg></span><span class="dot d-wait"></span><span class="dot d-wait"></span></span><span class="num amt">—</span><span class="st"><span class="badge b-idle">Awaiting EOB</span></span></div>
+<div class="vr"><span class="num small d">Oct 14</span><span><b>Riverview Family Medicine</b><br><span class="small muted">The bill asks $150.00 more than the EOB</span></span><span class="dots" role="img" aria-label="EOB adds up, bill doesn't agree, paid, not settled"><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-x"><svg class="ico"><use href="#x"/></svg></span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-wait"></span></span><span class="num amt bad">$150.00</span><span class="st"><span class="badge b-bad">Discrepancy found</span></span></div>
+<div class="vr"><span class="num small d">Sep 3</span><span><b>Lakeside Dermatology</b><br><span class="small muted">Everything agrees at $85.00</span></span><span class="dots" role="img" aria-label="All four steps done"><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span></span><span class="num amt">—</span><span class="st"><span class="badge b-good">Complete</span></span></div>
+<div class="vr"><span class="num small d">Aug 12</span><span><b>Harbor Physical Therapy</b><br><span class="small muted">Two payments look like the same charge</span></span><span class="dots" role="img" aria-label="EOB adds up, bill agrees, payment doesn't agree, not settled"><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-x"><svg class="ico"><use href="#x"/></svg></span><span class="dot d-wait"></span></span><span class="num amt bad">$64.00</span><span class="st"><span class="badge b-bad">Discrepancy found</span></span></div>
+<div class="vr"><span class="num small d">Jul 9</span><span><b>Summit Orthopedics</b><br><span class="small muted">Two findings: a duplicate charge and coinsurance</span></span><span class="dots" role="img" aria-label="EOB differs from plan, bill doesn't agree, paid, not settled"><span class="dot d-x"><svg class="ico"><use href="#x"/></svg></span><span class="dot d-x"><svg class="ico"><use href="#x"/></svg></span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span><span class="dot d-wait"></span></span><span class="num amt bad">$135.00</span><span class="st"><span class="badge b-bad">Discrepancy found</span></span></div>
+</div>
+<div class="legend" aria-hidden="true"><span><span class="dot d-ok"><svg class="ico"><use href="#ok"/></svg></span>Agrees</span><span><span class="dot d-x"><svg class="ico"><use href="#x"/></svg></span>Doesn't agree</span><span><span class="dot d-on"><svg class="ico"><use href="#clock"/></svg></span>On file, can't check yet</span><span><span class="dot d-wait"></span>Not yet</span></div>
+</div>
+</section>
+
+<section class="band" id="research">
+<div class="wrap">
+<h2>Why this shape</h2>
+<div class="cols">
+<div><h3>Lead with three numbers</h3><p>Plain-language EOB redesigns (Cigna, Humana, BCBS Texas, the Center for Plain Language's Anthem study) cut the page to billed, plan paid and your share: the "where the charge went" key.</p></div>
+<div><h3>One card per visit</h3><p>RadNet's statement makes each encounter its own card and says the bill's purpose in words at the top. Cedar-built statements show one amount due with a per-visit breakdown.</p></div>
+<div><h3>Track the claim</h3><p>Collective Health and UnitedHealthcare show claims as a status that moves. No one I found puts the bill, the EOB and the payment side by side. That's CareBack's to own.</p></div>
+</div>
+<details class="more gap-t"><summary>The three concepts this came from, and what the critique changed</summary>
+<p><b>Three cards</b> answered "is this visit all right?" and "which record is off?". <b>One line</b> answered "how much?" and became "Why $150.00". <b>The tracker</b> answered "what am I waiting for?" and became the list's steps. The critique (25/40) added the pay line, finding rows with "real problem / wrong", Upload as the main action with no EOB, "Line by line" open when lines differ, links to each document, glyphs in the list steps, and phone sizes at 860px.</p></details>
+<ul class="src small muted">
+<li><a href="https://www.healthcarefinancenews.com/news/not-bill-insurers-give-explanations-benefits-facelift">Healthcare Finance News: insurers give EOBs a facelift</a> · <a href="https://kffhealthnews.org/insurance/communications-sidebar/">KFF Health News: insurers trade jargon for plain English</a> · <a href="https://elnvoice.bcbstx.com/employer/news/2021_04_22.htm">BCBS Texas EOB redesign</a></li>
+<li><a href="https://centerforplainlanguage.org/wp-content/uploads/2018/04/Transforming_the_Anthem_Explanation_of_Benefits.pdf">Center for Plain Language: transforming the Anthem EOB</a> · <a href="https://www.cms.gov/medical-bill-rights/help/guides/explanation-of-benefits">CMS: how to read an EOB</a></li>
+<li><a href="https://www.toptal.com/designers/ux/medical-billing-ux">Toptal: medical billing UX (RadNet)</a> · <a href="https://medium.com/design-uvmmc/making-medical-bills-less-terrifying-with-human-centered-design-6ebe20d877d4">UVM Medical Center bill redesign</a> · <a href="https://marshfieldclinic.org/Documents/MCHS-Cedar-statement-SAMPLE.pdf">Cedar sample statement</a></li>
+<li><a href="https://collectivehealth.com/blog/under-the-hood/product-spotlight-submit-out-of-network-claims-easily">Collective Health: claim status tracking</a> · <a href="https://www.uhc.com/agents-brokers/employer-sponsored-plans/news-strategies/simpler-digital-experiences">UnitedHealthcare: simpler digital experiences</a></li>
+</ul>
+<p class="fict">Riverview, Lakeside, Northside, Summit, Harbor, Alex, Sam and Jordan are fictional samples, not real people, providers or results.</p>
+</div>
+</section>
+
+<script>
+{
+const root=document.getElementById('northside');
+const ask=document.getElementById('ask');
+const open=document.getElementById('noclaim');
+const set=b=>{root.querySelectorAll('[data-a]').forEach(e=>e.hidden=b);root.querySelectorAll('[data-b]').forEach(e=>e.hidden=!b)};
+const shut=()=>{ask.hidden=true;open.setAttribute('aria-expanded','false')};
+open.addEventListener('click',()=>{ask.hidden=!ask.hidden;open.setAttribute('aria-expanded',String(!ask.hidden));if(!ask.hidden)document.getElementById('yes').focus()});
+document.getElementById('cancel').addEventListener('click',()=>{shut();open.focus()});
+ask.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();open.focus()}});
+document.getElementById('yes').addEventListener('click',()=>{shut();set(true);document.getElementById('undo').focus()});
+document.getElementById('undo').addEventListener('click',()=>{set(false);open.focus()});
+document.querySelectorAll('[data-finding]').forEach(f=>{
+const openA=f.querySelector('[data-open]'),closedA=f.querySelector('[data-closed]'),said=f.querySelector('[data-said]');
+f.querySelectorAll('[data-verdict]').forEach(b=>b.addEventListener('click',()=>{said.textContent='Closed by you today: '+b.dataset.verdict.toLowerCase()+'.';openA.hidden=true;closedA.hidden=false;f.querySelector('[data-reopen]').focus()}));
+f.querySelector('[data-reopen]').addEventListener('click',()=>{closedA.hidden=true;openA.hidden=false;openA.querySelector('details').open=false;openA.querySelector('summary').focus()});
+});
+document.querySelectorAll('[data-openall]').forEach(b=>b.addEventListener('click',()=>{const ds=b.closest('.fold').querySelectorAll('details');const all=[...ds].every(d=>d.open);ds.forEach(d=>d.open=!all);b.textContent=all?'Open all':'Close all'}));
+}
+</script>

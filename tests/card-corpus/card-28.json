@@ -1,0 +1,29 @@
+{
+  "front": "Lakeshore Health Plan\nConnect EPO\nMember Name: DREW PLACEHOLDER\nIdentification No. S0900255181\nGRP: 0998245\nDependents: AVERY PLACEHOLDER, JAMIE PLACEHOLDER\nEffective: 2026-01-01\nEmergency $500   UC - $100   Primary Care - $30   SPC - $75\nRx BIN 004336\nRx PCN A4\nRxGroup RX1732\n",
+  "back": "Questions? Call 800.555.6319\nProvider Services: 1-800-555-9203\nPharmacy Help Desk: 800-555-7683\nSubmit claims to: Lakeshore Health Plan Claims, PO Box 57576, Hartford, CT 06103\nEDI Payer ID: 43578\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Lakeshore Health Plan",
+    "plan_type": "EPO",
+    "group_number": "0998245",
+    "member_number": "S0900255181",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Avery Placeholder",
+      "Drew Placeholder",
+      "Jamie Placeholder"
+    ],
+    "copays": {
+      "emergency": 50000,
+      "urgent_care": 10000,
+      "primary_care": 3000,
+      "specialist": 7500
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "A4",
+    "rx_group": "RX1732",
+    "payer_id": "43578",
+    "member_services_phone": "800-555-6319",
+    "claims_address": "Lakeshore Health Plan Claims, PO Box 57576, Hartford, CT 06103"
+  }
+}

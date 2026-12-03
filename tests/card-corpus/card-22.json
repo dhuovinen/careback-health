@@ -1,0 +1,27 @@
+{
+  "front": "Humana\nEssential EPO\nName: MORGAN SAMPLE   Member ID Number: YJD8828685912\nGroup # 54974\nCovered Members: DREW SAMPLE, CASEY SAMPLE\nCoverage Start: Jan 1, 2027\nUrgent Care: $50   PCP Visit $25\nRxBIN 004336\nRx PCN MEDADV\nRxGroup RX6385\n",
+  "back": "Customer Service: 800-555-6901\n24/7 Nurse Line: 1-800-555-8004\nProvider Services: 800.555.4415\nSend claims to: Humana Claims, PO Box 77794, Columbus, OH 43215\nElectronic Payer ID: 10908\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Humana",
+    "plan_type": "EPO",
+    "group_number": "54974",
+    "member_number": "YJD8828685912",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Casey Sample",
+      "Drew Sample",
+      "Morgan Sample"
+    ],
+    "copays": {
+      "urgent_care": 5000,
+      "primary_care": 2500
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX6385",
+    "payer_id": "10908",
+    "member_services_phone": "800-555-6901",
+    "claims_address": "Humana Claims, PO Box 77794, Columbus, OH 43215"
+  }
+}

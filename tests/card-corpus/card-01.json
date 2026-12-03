@@ -1,0 +1,28 @@
+{
+  "front": "Premera Blue Cross\nSelect HMO\nTAYLOR PLACEHOLDER\nIdentification No\nFAY6454307185\nGroup: 53553\nCovered Members: CASEY PLACEHOLDER, JORDAN PLACEHOLDER\nEff. Date: Jan 1, 2026\nSpecialist - $50   Office Visit: $35   Emergency $350\nBIN 004336   Rx PCN ADV   RxGrp RX2850\nPresent this card at each visit.\n",
+  "back": "For Members: (800) 555-1814\nProvider Services: 1 (800) 555-1023\nPharmacy Help Desk: 1-800-555-3215\nSend claims to: PO Box 85895\nSalt Lake City, UT 84130\nEDI Payer ID: 98233\nwww.premerabluecross.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Premera",
+    "plan_type": "HMO",
+    "group_number": "53553",
+    "member_number": "FAY6454307185",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Casey Placeholder",
+      "Jordan Placeholder",
+      "Taylor Placeholder"
+    ],
+    "copays": {
+      "specialist": 5000,
+      "primary_care": 3500,
+      "emergency": 35000
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "ADV",
+    "rx_group": "RX2850",
+    "payer_id": "98233",
+    "member_services_phone": "800-555-1814",
+    "claims_address": "PO Box 85895, Salt Lake City, UT 84130"
+  }
+}

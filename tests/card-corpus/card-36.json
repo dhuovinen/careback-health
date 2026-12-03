@@ -1,0 +1,26 @@
+{
+  "front": "Lakeshore Health Plan\nConnect EPO\nROBIN SPECIMEN\nMember ID Number\nH284951476\nGroup: 403256\nEff Date: 2026-01-01\nEmergency Room: $500\nUrgent Care - $50\nSpecialist $40\n",
+  "back": "Questions? Call 800.555.2672\nMedical Claims:\nLakeshore Health Plan\nPO Box 93026\nSpringfield, IL 62701\nEDI Payer ID: 53105\nwww.lakeshorehealthplan.example\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Lakeshore Health Plan",
+    "plan_type": "EPO",
+    "group_number": "403256",
+    "member_number": "H284951476",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Robin Specimen"
+    ],
+    "copays": {
+      "emergency": 50000,
+      "urgent_care": 5000,
+      "specialist": 4000
+    },
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "53105",
+    "member_services_phone": "800-555-2672",
+    "claims_address": "Lakeshore Health Plan, PO Box 93026, Springfield, IL 62701"
+  }
+}

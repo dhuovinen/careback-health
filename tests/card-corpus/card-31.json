@@ -1,0 +1,23 @@
+{
+  "front": "Delta Dental\nDental PPO\nMember Name       ID\nALEX PLACEHOLDER  X3877173541-01\nCASEY PLACEHOLDER X3877173541-02\nGroup No. 93052\nEff Date: 07/01/26\n",
+  "back": "Member Services: 800-555-5183\nProvider Services: 800-555-8495\n24/7 Nurse Line: 800.555.1749\nPharmacy Help Desk: 1-800-555-9107\nSubmit claims to:\nDelta Dental Claims\nPO Box 27706\nHartford, CT 06103\nPayer ID: 79135\n",
+  "expect": {
+    "kind": "dental",
+    "insurer": "Delta Dental",
+    "plan_type": null,
+    "group_number": "93052",
+    "member_number": "X3877173541-01",
+    "effective_date": "2026-07-01",
+    "people": [
+      "Alex Placeholder",
+      "Casey Placeholder"
+    ],
+    "copays": {},
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "79135",
+    "member_services_phone": "800-555-5183",
+    "claims_address": "Delta Dental Claims, PO Box 27706, Hartford, CT 06103"
+  }
+}

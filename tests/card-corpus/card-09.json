@@ -1,0 +1,27 @@
+{
+  "front": "Cedar Valley Health\nValue HMO\nJAMIE FAKENAME\nMember ID\n70808510347\nGroup: 707951\nEffective: Jan 1, 2026\nOffice Visit: $20   Emergency Room - $500   UC: $100   Specialist Visit $60\nThis card does not guarantee coverage.\n",
+  "back": "Member Services 1-800-555-3870\nMail claims to: Cedar Valley Health, PO Box 71759, Springfield, IL 62701\nEDI Payer ID: 46149\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Cedar Valley Health",
+    "plan_type": "HMO",
+    "group_number": "707951",
+    "member_number": "70808510347",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Jamie Fakename"
+    ],
+    "copays": {
+      "primary_care": 2000,
+      "emergency": 50000,
+      "urgent_care": 10000,
+      "specialist": 6000
+    },
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "46149",
+    "member_services_phone": "800-555-3870",
+    "claims_address": "Cedar Valley Health, PO Box 71759, Springfield, IL 62701"
+  }
+}

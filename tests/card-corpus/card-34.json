@@ -1,0 +1,27 @@
+{
+  "front": "Anthem Blue Cross\nOpen Access Plus POS\nMember: Quinn Specimen   Member ID Number: UVT91576422143\nGrp # 130375\nEffective Date 2027-07-01\nSpec $60\nER $500\nUrgent $100\nPCP - $30\nRx BIN 610502\nRxPCN ADV\nRXGRP RX8489\nPresent this card at each visit.\n",
+  "back": "Member Services 1 (800) 555-9410\nPharmacy Help Desk: 800.555.4851\nSend claims to: PO Box 43849\nDallas, TX 75201\nPayer ID: 28928\nwww.anthembluecross.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Anthem",
+    "plan_type": "POS",
+    "group_number": "130375",
+    "member_number": "UVT91576422143",
+    "effective_date": "2027-07-01",
+    "people": [
+      "Quinn Specimen"
+    ],
+    "copays": {
+      "specialist": 6000,
+      "emergency": 50000,
+      "urgent_care": 10000,
+      "primary_care": 3000
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "ADV",
+    "rx_group": "RX8489",
+    "payer_id": "28928",
+    "member_services_phone": "800-555-9410",
+    "claims_address": "PO Box 43849, Dallas, TX 75201"
+  }
+}

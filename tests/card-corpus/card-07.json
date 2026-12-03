@@ -1,0 +1,24 @@
+{
+  "front": "Delta Dental\nDental PPO\nMember Name       ID\nAvery Specimen    ZWF128553571-01\nMorgan Specimen   ZWF128553571-02\nCasey Specimen    ZWF128553571-03\nGrp # 3660682\nEff Date: Jan 1, 2026\n",
+  "back": "Customer Service: 800-555-9474\nMail claims to:\nDelta Dental\nPO Box 78394\nHartford, CT 06103\nElectronic Payer ID: 97814\nwww.deltadental.example\nIn an emergency, call 911.\n",
+  "expect": {
+    "kind": "dental",
+    "insurer": "Delta Dental",
+    "plan_type": null,
+    "group_number": "3660682",
+    "member_number": "ZWF128553571-01",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Avery Specimen",
+      "Casey Specimen",
+      "Morgan Specimen"
+    ],
+    "copays": {},
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": "97814",
+    "member_services_phone": "800-555-9474",
+    "claims_address": "Delta Dental, PO Box 78394, Hartford, CT 06103"
+  }
+}

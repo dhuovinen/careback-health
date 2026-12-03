@@ -1,0 +1,27 @@
+{
+  "front": "Humana\nBronze HDHP\nJORDAN EXAMPLE\nID\n807509787\nGrp # 8238780\nCovered Members: ALEX EXAMPLE, QUINN EXAMPLE\nEff. Date: 07/01/2027\nPCP - $35\nUC $100\nBIN 003858   PCN: MEDADV   Rx Group: RX7819\n",
+  "back": "Questions? Call (800) 555-4323\nProvider Services: 1 (800) 555-7824\nMail claims to:\nHumana\nPO Box 77139\nMadison, WI 53703\nEDI Payer ID: 52412\nwww.humana.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Humana",
+    "plan_type": "HDHP",
+    "group_number": "8238780",
+    "member_number": "807509787",
+    "effective_date": "2027-07-01",
+    "people": [
+      "Alex Example",
+      "Jordan Example",
+      "Quinn Example"
+    ],
+    "copays": {
+      "primary_care": 3500,
+      "urgent_care": 10000
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX7819",
+    "payer_id": "52412",
+    "member_services_phone": "800-555-4323",
+    "claims_address": "Humana, PO Box 77139, Madison, WI 53703"
+  }
+}

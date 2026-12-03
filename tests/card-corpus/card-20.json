@@ -1,0 +1,28 @@
+{
+  "front": "Lakeshore Health Plan\nChoice Plus PPO\nMember Name: CASEY MOCKLEY\nID: 52607706506\nGroup: 76490\nDependents: MORGAN MOCKLEY, RILEY MOCKLEY\nEffective: 01/01/27\nUC: $75\nER Visit: $500\nPrimary Care - $25\nBIN 003858\nRx PCN CN\nRxGroup RX1756\n",
+  "back": "Member Services 800.555.7895\n24/7 Nurse Line: 1-800-555-5011\nPharmacy Help Desk: 800-555-3794\nMail claims to:\nLakeshore Health Plan\nPO Box 8623\nDallas, TX 75201\nPayer ID 89703\nwww.lakeshorehealthplan.example\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Lakeshore Health Plan",
+    "plan_type": "PPO",
+    "group_number": "76490",
+    "member_number": "52607706506",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Casey Mockley",
+      "Morgan Mockley",
+      "Riley Mockley"
+    ],
+    "copays": {
+      "urgent_care": 7500,
+      "emergency": 50000,
+      "primary_care": 2500
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "CN",
+    "rx_group": "RX1756",
+    "payer_id": "89703",
+    "member_services_phone": "800-555-7895",
+    "claims_address": "Lakeshore Health Plan, PO Box 8623, Dallas, TX 75201"
+  }
+}

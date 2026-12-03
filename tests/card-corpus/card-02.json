@@ -1,0 +1,28 @@
+{
+  "front": "Anthem Blue Cross\nChoice POS\nMember Name       ID\nJAMIE TESTER      C27575685000-01\nMORGAN TESTER     C27575685000-02\nRILEY TESTER      C27575685000-03\nTAYLOR TESTER     C27575685000-04\nGroup # 737171\nEffective: 01/01/26\nEmergency Room: $350\nSpec: $50\nBIN 003858\nPCN CN\nRx Group: RX2504\n",
+  "back": "",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Anthem",
+    "plan_type": "POS",
+    "group_number": "737171",
+    "member_number": "C27575685000-01",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Jamie Tester",
+      "Morgan Tester",
+      "Riley Tester",
+      "Taylor Tester"
+    ],
+    "copays": {
+      "emergency": 35000,
+      "specialist": 5000
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "CN",
+    "rx_group": "RX2504",
+    "payer_id": null,
+    "member_services_phone": null,
+    "claims_address": null
+  }
+}

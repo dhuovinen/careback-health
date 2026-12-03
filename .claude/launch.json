@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mhs",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "mhs"
+      ],
+      "port": 3062
+    },
+    {
+      "name": "mhs-r1",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": [
+        "compose",
+        "up",
+        "--build"
+      ],
+      "port": 3063
+    },
+    {
+      "name": "mhs-scratch",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "MHS_DATA_DIR=scratch-data",
+        "uv",
+        "run",
+        "mhs"
+      ],
+      "port": 3062
+    }
+  ]
+}

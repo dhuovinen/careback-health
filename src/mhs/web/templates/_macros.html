@@ -1,0 +1,87 @@
+{% from "_icons.html" import icon as ico %}
+{% macro badge(status) %}<span class="badge s-{{ status }}">{{ STATUS_LABELS[status] }}</span>{% endmacro %}
+
+{% macro tax_tag(tag) %}<span class="chip {{ {'likely_qualified': 'good', 'likely_not_qualified': 'bad', 'needs_documentation': 'good' if tag.documented else ''}[tag.tag] }}">{{ tag.label }}</span>{% endmacro %}
+{% macro year_select(report, action, extra={}) %}
+<form method="get" action="{{ action }}" class="inline">
+  {% for k, v in extra.items() if v %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+  <label>Plan year
+    <select name="year" data-autosubmit>
+      {% for y in report.years %}<option value="{{ y }}" {{ 'selected' if y == report.year }}>{{ y }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button class="btn small">Go</button></noscript>
+</form>
+{% endmacro %}
+
+{% macro case_badge(status) %}<span class="badge c-{{ status }}">{{ CASE_LABELS[status] }}</span>{% endmacro %}
+
+{# A follow-up that is due or a deadline that is near (DSP-04, DSP-05; ADR-042). #}
+{% macro due_text(d) %}{% if d.kind == 'follow_up' %}<strong>{{ d.label }}:</strong> nothing back since {{ d.since|nice_date }}; a reply was due {{ d.due|nice_date }}.{% else %}<strong>{{ d.label }} by {{ d.due|nice_date }}:</strong> {{ d.days_left }} day{{ 's' if d.days_left != 1 }} left.{% endif %}{% endmacro %}
+
+{# The visit's reason in plain words (UX-05): what is due, else its first open finding, else what its status means. #}
+{% macro reason(v) %}{% set f = v.findings|first %}{% if v.due %}{{ due_text(v.due[0]) }}{% elif f %}<strong>{{ f.kind_label or f.name }}:</strong> {{ f.detail[:1]|upper }}{{ f.detail[1:] }}{% else %}{{ v.status_help }}{% endif %}{% endmacro %}
+
+{# UX-01: person, provider, date, status badge, document completeness and amount at issue (ADR-041). #}
+{# One visit as a row (ADR-046). On a phone the same cells stack. #}
+{% macro visit_row(v) %}
+{% set docs = v.documents|rejectattr('state', 'equalto', 'not_applicable')|list %}
+<a class="visit-row s-edge-{{ v.status }}" href="/visits/{{ v.id }}">
+  <span class="vr-date">{{ v.visit.date|nice_date }}</span>
+  <span class="vr-who"><span class="provider">{{ v.provider.name }}</span> <span class="muted small person">{{ v.member.name if v.member else 'No one assigned' }}</span></span>
+  <span class="vr-status">{{ badge(v.status) }}</span>
+  <span class="vr-num"><span class="vr-label">Billed</span>{{ v.total_billed|money }}</span>
+  <span class="vr-num"><span class="vr-label">Still owed</span>{{ v.remaining|money if v.remaining else '—' }}</span>
+  <span class="vr-num"><span class="vr-label">At issue</span>{% if v.at_stake %}<strong class="bad-ink">{{ v.at_stake|money }}</strong>{% else %}<span class="muted" aria-label="None">—</span>{% endif %}</span>
+  {% set steps = visit_steps(v) %}
+  <span class="vr-steps small" role="list" aria-label="Progress: {% for st in steps %}{{ st.label }}{{ '; ' if not loop.last }}{% endfor %}">{% for st in steps %}<span class="vstep st-{{ st.state }}" role="listitem" title="{{ st.label }}"><span class="vstep-dot" aria-hidden="true">{{ ico({'ok': 'check', 'x': 'x', 'wait': 'clock', 'na': 'dash'}.get(st.state, 'ring')) if st.state != 'none' }}</span><span class="vstep-name" aria-hidden="true">{{ st.name }}</span></span>{% endfor %}{% set needed = docs|rejectattr('state', 'equalto', 'present')|map(attribute='label')|list %}{% if needed %}<span class="vr-needs">Needs: {{ needed|join(', ') }}</span>{% endif %}</span>
+  {% if v.status != 'complete' or v.hsa_flags or v.repeat_flags %}<span class="vr-note small">{% if v.status != 'complete' %}<span class="reason">{{ reason(v) }}</span>{% endif %}{% for f in v.hsa_flags %} <span class="chip">HSA: {{ f }}</span>{% endfor %}{% if v.repeat_flags %} <span class="chip">Worth a closer look: {{ v.repeat_flags|length }}</span>{% endif %}</span>{% endif %}
+</a>
+{% endmacro %}
+
+{% macro visit_head(sort_link='', sort='newest') %}
+<div class="visit-row visit-head small muted">
+  <span>{% if sort_link %}<a href="{{ sort_link }}" aria-label="Sort by date, {{ 'oldest' if sort == 'newest' else 'newest' }} first">Date {{ '↓' if sort == 'newest' else '↑' }}</a>{% else %}Date{% endif %}</span>
+  <span>Provider and person</span><span>Status</span><span class="vr-num">Billed</span><span class="vr-num">Still owed</span><span class="vr-num">At issue</span><span>EOB, bill, paid, settled</span>
+</div>
+{% endmacro %}
+
+{# UX-06: show the whole family or one member; the choice holds across pages (ADR-041). #}
+{% macro view_switch(members, view, next) %}
+{% if members %}
+<form method="post" action="/view" class="inline view-switch">{{ csrf_input() }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <label>Showing
+    <select name="member" data-autosubmit>
+      <option value="">Family</option>
+      {% for m in members %}<option value="{{ m.id }}" {{ 'selected' if view and view.id == m.id }}>{{ m.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button class="btn small">Show</button></noscript>
+</form>
+{% endif %}
+{% endmacro %}
+
+{% macro note_fields(g, note, today, channels, directions) %}
+  {% if g.providers|length > 1 %}
+  <label>Provider<select name="provider_id">{% for p in g.providers %}<option value="{{ p.id }}" {{ 'selected' if note.provider_id == p.id }}>{{ p.name }}</option>{% endfor %}</select></label>
+  {% else %}<input type="hidden" name="provider_id" value="{{ g.providers[0].id }}">{% endif %}
+  <label>Date<input type="date" name="date" value="{{ note.date or today }}" required></label>
+  <label>How<select name="channel"><option value="">—</option>{% for c in channels %}<option value="{{ c }}" {{ 'selected' if note.channel == c }}>{{ c|humanize }}</option>{% endfor %}</select></label>
+  <label>Direction<select name="direction"><option value="">—</option>{% for d in directions %}<option value="{{ d }}" {{ 'selected' if note.direction == d }}>{{ {'sent': 'I sent', 'received': 'They sent', 'note': 'My note'}[d] }}</option>{% endfor %}</select></label>
+  <label>About visit<select name="visit_id"><option value="">Provider in general</option>{% for v in g.visits %}<option value="{{ v.id }}" {{ 'selected' if note.visit_id == v.id }}>{{ v.visit.date|nice_date }}{% if g.providers|length > 1 %} · {{ v.provider.name }}{% endif %}</option>{% endfor %}</select></label>
+  <label>Person<input name="person" value="{{ note.person or '' }}" placeholder="Who you spoke with"></label>
+  <label>Reference #<input name="reference" value="{{ note.reference or '' }}"></label>
+  <label class="grow">Outcome<input name="outcome" value="{{ note.outcome or '' }}" placeholder="What was agreed"></label>
+  <label class="grow">Note<textarea name="text" rows="5" required>{{ note.text or '' }}</textarea></label>
+{% endmacro %}
+
+{% macro note_meta(n, providers_by_id, show_provider) %}
+  <strong>{{ n.date|nice_date }}</strong>
+  {% if n.channel %}<span class="chip info">{{ n.channel|humanize }}</span>{% endif %}
+  {% if n.direction %}<span class="chip idle">{{ {'sent': 'I sent', 'received': 'They sent', 'note': 'My note'}[n.direction] }}</span>{% endif %}
+  {% if show_provider %}<span class="muted small">{{ providers_by_id.get(n.provider_id, n.provider_id) }}</span>{% endif %}
+  {% if n.visit_id %}<a class="small" href="/visits/{{ n.visit_id }}{{ '/cases/' ~ n.case_id if n.case_id }}">{{ 'case on' if n.case_id else 'about' }} visit {{ n.visit_id.split('-')[1:4]|join('-')|nice_date }}</a>{% endif %}
+  {% set outcome = n.outcome if n.outcome and n.outcome != n.text else '' %}
+  {% if n.person or n.reference or outcome %}<div class="small call-facts">{% if n.person %}Spoke with <strong>{{ n.person }}</strong>{% endif %}{% if n.reference %}{{ ' · ' if n.person }}Ref. <strong>{{ n.reference }}</strong>{% endif %}{% if outcome %}{{ ' · ' if n.person or n.reference }}Outcome: {{ outcome }}{% endif %}</div>{% endif %}
+{% endmacro %}

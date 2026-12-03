@@ -1,0 +1,27 @@
+{
+  "front": "Kaiser Permanente\nEssential EPO\nSubscriber: Avery Dummond   Member ID: JES9087226537\nGRP: 657609\nCovered Members: Robin Dummond, Morgan Dummond\nEff Date: 1/1/2026\nOffice Visit $25\nUC - $50\nBIN: 004336\nPCN 9999\nRxGrp RX8742\n",
+  "back": "Customer Care\n1 (800) 555-7474\nPharmacy Help Desk: 800-555-9390\nProvider Services: 1-800-555-7196\nMail claims to: PO Box 23657\nDallas, TX 75201\nPayer ID 53112\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Kaiser Permanente",
+    "plan_type": "EPO",
+    "group_number": "657609",
+    "member_number": "JES9087226537",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Avery Dummond",
+      "Morgan Dummond",
+      "Robin Dummond"
+    ],
+    "copays": {
+      "primary_care": 2500,
+      "urgent_care": 5000
+    },
+    "rx_bin": "004336",
+    "rx_pcn": "9999",
+    "rx_group": "RX8742",
+    "payer_id": "53112",
+    "member_services_phone": "800-555-7474",
+    "claims_address": "PO Box 23657, Dallas, TX 75201"
+  }
+}

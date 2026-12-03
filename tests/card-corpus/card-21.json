@@ -1,0 +1,27 @@
+{
+  "front": "Cedar Valley Health\nValue HMO\nMembers\nROBIN SPECIMEN    60446515-01\nJAMIE SPECIMEN    60446515-02\nGroup: 9786588\nEff Date: 1/1/2026\nSPC: $50   ER Visit $150   PCP Visit $35\nRx BIN 610014\nRxPCN A4\nRxGroup RX7706\nIn an emergency, call 911.\n",
+  "back": "",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Cedar Valley Health",
+    "plan_type": "HMO",
+    "group_number": "9786588",
+    "member_number": "60446515-01",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Jamie Specimen",
+      "Robin Specimen"
+    ],
+    "copays": {
+      "specialist": 5000,
+      "emergency": 15000,
+      "primary_care": 3500
+    },
+    "rx_bin": "610014",
+    "rx_pcn": "A4",
+    "rx_group": "RX7706",
+    "payer_id": null,
+    "member_services_phone": null,
+    "claims_address": null
+  }
+}

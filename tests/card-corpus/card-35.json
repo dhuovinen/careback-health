@@ -1,0 +1,28 @@
+{
+  "front": "Harvard Pilgrim\nConnect EPO\nMember Name       ID\nALEX PLACEHOLDER  VUB3863446497-01\nRILEY PLACEHOLDER VUB3863446497-02\nGroup No. 3364989\nEffective: 1/1/2027\nPrimary Care: $20   Urgent - $75   Spec: $75   ER: $350\nRx BIN 003858   Rx PCN MEDADV   Rx Group: RX5287\n",
+  "back": "Customer Service: 1 (800) 555-5350\nProvider Services: (800) 555-2297\nMedical Claims: PO Box 2391\nColumbus, OH 43215\nEDI Payer ID: 80356\nwww.harvardpilgrim.example\nPresent this card at each visit.\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Harvard Pilgrim",
+    "plan_type": "EPO",
+    "group_number": "3364989",
+    "member_number": "VUB3863446497-01",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Alex Placeholder",
+      "Riley Placeholder"
+    ],
+    "copays": {
+      "primary_care": 2000,
+      "urgent_care": 7500,
+      "specialist": 7500,
+      "emergency": 35000
+    },
+    "rx_bin": "003858",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX5287",
+    "payer_id": "80356",
+    "member_services_phone": "800-555-5350",
+    "claims_address": "PO Box 2391, Columbus, OH 43215"
+  }
+}

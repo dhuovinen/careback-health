@@ -1,0 +1,28 @@
+{
+  "front": "Premera Blue Cross\nOpen Access PPO\nName: JORDAN DUMMOND\nMember ID # P402669968\nGroup: 835997\nCovered Members: CASEY DUMMOND, ROBIN DUMMOND\nEff. Date: 1/1/2026\nER: $350   Specialist: $60   PCP Visit $25\n",
+  "back": "",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Premera",
+    "plan_type": "PPO",
+    "group_number": "835997",
+    "member_number": "P402669968",
+    "effective_date": "2026-01-01",
+    "people": [
+      "Casey Dummond",
+      "Jordan Dummond",
+      "Robin Dummond"
+    ],
+    "copays": {
+      "emergency": 35000,
+      "specialist": 6000,
+      "primary_care": 2500
+    },
+    "rx_bin": null,
+    "rx_pcn": null,
+    "rx_group": null,
+    "payer_id": null,
+    "member_services_phone": null,
+    "claims_address": null
+  }
+}

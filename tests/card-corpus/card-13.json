@@ -1,0 +1,28 @@
+{
+  "front": "Cedar Valley Health\nConnect EPO\nMember Name       ID\nJAMIE SPECIMEN    772218786-01\nDREW SPECIMEN     772218786-02\nGroup: 730120\nEff. Date: 01/01/2027\nPCP Visit $30\nSpec $60\nER - $250\nUrgent: $50\nRx BIN 610502   Rx PCN MEDADV   RXGRP RX2630\n",
+  "back": "For Members\n800.555.6089\nSend claims to:\nCedar Valley Health Claims\nPO Box 77615\nSpringfield, IL 62701\nPayor ID: 46910\n",
+  "expect": {
+    "kind": "medical",
+    "insurer": "Cedar Valley Health",
+    "plan_type": "EPO",
+    "group_number": "730120",
+    "member_number": "772218786-01",
+    "effective_date": "2027-01-01",
+    "people": [
+      "Drew Specimen",
+      "Jamie Specimen"
+    ],
+    "copays": {
+      "primary_care": 3000,
+      "specialist": 6000,
+      "emergency": 25000,
+      "urgent_care": 5000
+    },
+    "rx_bin": "610502",
+    "rx_pcn": "MEDADV",
+    "rx_group": "RX2630",
+    "payer_id": "46910",
+    "member_services_phone": "800-555-6089",
+    "claims_address": "Cedar Valley Health Claims, PO Box 77615, Springfield, IL 62701"
+  }
+}
