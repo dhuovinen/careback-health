@@ -174,8 +174,8 @@ p, li { text-wrap: pretty; }
 .question-list { list-style: none; padding: 0; display: grid; gap: 10px; }
 .question-list li { padding: 15px 0 15px 20px; border-left: 3px solid var(--primary); font-weight: 550; }
 
-.faq-list details p a, .section-head p a, .waitlist a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.faq-list details p a, .section-head p a { color: var(--primary); }
+.faq-list details p a, .section-head p a, .letter p a, .waitlist a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.faq-list details p a, .section-head p a, .letter p a { color: var(--primary); }
 
 /* faq */
 .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
