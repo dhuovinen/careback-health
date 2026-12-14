@@ -98,7 +98,8 @@ def test_page_reads_complete_without_its_script(release0):
 def test_start_button_follows_sign_up(release0):
     """Release 0 has no sign-up, so the closing button opens the app; the Release 1 cases are in test_r1_signup.py."""
     text = release0.get("/welcome").text
-    assert '<a class="btn brand" href="/">Open the app</a>' in text and "Get started" not in text
+    assert '<a class="btn brand" href="/">Open the app</a>' in text and 'href="/">Get started' not in text
+    assert '<a class="btn brand" href="#visit">Get started' in text  # the hero's button scrolls, it doesn't sign in
     assert "accounts are set up by invitation" in text
 
 
