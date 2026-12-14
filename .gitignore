@@ -19,3 +19,9 @@ scratch-data/
 
 # Images uploaded in the CareBack deck (licence unknown); tools/build_deck_html.py reads them locally
 docs/gtm/deck/source/assets/
+
+# Private assets kept beside the code, never committed: GTM, ops docs, old My Health Spend material
+/gtm/
+/_to_delete/
+/docs/Clearclaim/
+/docs/Clearclaim.zip
