@@ -168,21 +168,6 @@
     </div>
   </section>
 
-  <section class="section tint" id="about">
-    <div class="wide founder">
-      <img class="founder-photo" src="/static/landing/don-huovinen.jpg" alt="Don Huovinen" width="128" height="128" loading="lazy">
-      <div class="section-head">
-        <span class="eyebrow">About us</span>
-        <h2>Why I started CareBack.</h2>
-        <p>Over a series of monthly treatments, the same care was coded and billed differently, and I was paying more. I got it fixed, then heard the same story from friends and colleagues. It needs fixing, period. CareBack is free, open source and run as a community service.</p>
-        <div class="founder-foot">
-          <span class="founder-name">Don Huovinen, founder</span>
-          <a class="btn quiet" href="/about">Read our story {{ icon("arrow_right") }}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="faq">
     <div class="wide faq">
       <div class="section-head">
@@ -195,6 +180,21 @@
         <details><summary>Is this health insurance?{{ icon("plus") }}</summary><p>No. CareBack helps individuals and their households understand their health spending. It isn’t insurance, a payment account or a replacement for your insurer.</p></details>
         <details><summary>Can it help with bills I’ve already paid?{{ icon("plus") }}</summary><p>Yes, that’s where it starts. Discrepancies can show up even after a bill has been paid.</p></details>
         <details><summary>Can I upload my medical bills today?{{ icon("plus") }}</summary><p>Only with an account. {% if signup_open %}CareBack is in early access: sign up with your Google or Microsoft account.{% elif waitlist_open %}CareBack is in early access, and accounts are set up by invitation. Join the waitlist below and we’ll tell you when sign-up opens.{% else %}CareBack is in early access, and accounts are set up by invitation.{% endif %} The sample on this page uses fictional examples and collects nothing, so please don’t send personal health or financial information here.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="about">
+    <div class="wide founder">
+      <img class="founder-photo" src="/static/landing/don-huovinen.jpg" alt="Don Huovinen" width="128" height="128" loading="lazy">
+      <div class="section-head">
+        <span class="eyebrow">About us</span>
+        <h2>Why I started CareBack.</h2>
+        <p>Over a series of monthly treatments, the same care was coded and billed differently, and I was paying more. I got it fixed, then heard the same story from friends and colleagues. It needs fixing, period. CareBack is free, open source and run as a community service.</p>
+        <div class="founder-foot">
+          <span class="founder-name">Don Huovinen, founder</span>
+          <a class="btn quiet" href="/about">Read our story {{ icon("arrow_right") }}</a>
+        </div>
       </div>
     </div>
   </section>

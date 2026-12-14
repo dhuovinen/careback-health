@@ -13,7 +13,7 @@ HOUSEHOLD = Path(__file__).resolve().parents[1] / "src" / "mhs" / "web" / "house
 STATIC = HOUSEHOLD.parent / "static"
 # Plain links out (navigation, never a resource the page loads): the founder's profile on the landing page's About us
 # (docs/gtm/ABOUT.md). Referrer-Policy is same-origin, so following one sends nothing about the visitor.
-OUTBOUND_LINKS = {"https://www.linkedin.com/in/don-huovinen-288399/"}
+OUTBOUND_LINKS = {"https://www.linkedin.com/in/don-huovinen-288399/", "https://github.com/dhuovinen/careback-health"}
 
 
 def directives(csp: str) -> dict[str, list[str]]:
