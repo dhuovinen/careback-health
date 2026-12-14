@@ -67,12 +67,9 @@ CareBack is designed around minimizing exposure of sensitive health and identity
 
 ## Architecture & Tech Stack
 
-CareBack ships in two configurations:
+CareBack runs as a multi-tier household stack (`docker compose up --build` locally, Google Cloud Run in production): a FastAPI application tier, PostgreSQL 17 with RLS, an isolated identity vault, a background extraction worker, and a local SMTP receiver, with Tesseract OCR / Google Document AI, Microsoft Presidio (`en_core_web_md`), and optional Claude extraction.
 
-- **Release 0 (`uv run mhs`)**: Single-user local FastAPI + SQLite web app bound to `127.0.0.1:3062`. Nothing leaves your machine.
-- **Release 1 (`docker compose up --build`)**: Multi-tier household stack (FastAPI application tier, PostgreSQL 17 with RLS, isolated identity vault, background extraction worker, and local SMTP receiver) with Tesseract OCR / Google Document AI, Microsoft Presidio (`en_core_web_md`), and optional Claude extraction.
-
-**Core stack:** Python 3.12 (`uv`), FastAPI, Jinja2, PostgreSQL 17 / SQLite, `cryptography`, `argon2-cffi`, `pypdf`, `pypdfium2`, `pillow` / `pillow-heif`, `presidio-analyzer`, Tesseract OCR, Anthropic SDK, Playwright (layout tests).
+**Core stack:** Python 3.12 (`uv`), FastAPI, Jinja2, PostgreSQL 17, `cryptography`, `argon2-cffi`, `pypdf`, `pypdfium2`, `pillow` / `pillow-heif`, `presidio-analyzer`, Tesseract OCR, Anthropic SDK, Playwright (layout tests).
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for tier boundaries and data flow diagrams.
 
@@ -82,17 +79,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for tier boundaries and data fl
 
 All sample data in [`samples/`](samples/) is synthetic.
 
-### Option A: Local Single-User App (Release 0)
-
-Requires Python 3.12 and [`uv`](https://docs.astral.sh/uv/).
-
-```bash
-uv run mhs
-```
-
-Open `http://127.0.0.1:3062`, go to **Import**, and load [`samples/example-ingest.json`](samples/example-ingest.json) (or [`samples/household-ingest.json`](samples/household-ingest.json) / [`samples/tax-ingest.json`](samples/tax-ingest.json)).
-
-### Option B: Multi-Tier Household Stack (Release 1 via Docker Compose)
+### Run it locally (Docker Compose)
 
 Requires Docker and Docker Compose.
 
@@ -114,7 +101,7 @@ Open the printed enrolment link at `http://127.0.0.1:3063` to scan the authentic
 # Unit & local tests (Postgres tests spin up a throwaway container when Docker is available)
 uv run pytest
 
-# Full Release 1 stack suite (app, worker, vault, Postgres, mail, and capture proxy)
+# Full stack suite (app, worker, vault, Postgres, mail, and capture proxy)
 docker compose --profile test run --rm tests
 ```
 
@@ -125,7 +112,7 @@ docker compose --profile test run --rm tests
 | Document | Topic |
 | --- | --- |
 | [docs/VISION.md](docs/VISION.md) | Problem statement, product principles, and success criteria |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Release 0 and Release 1 system architecture and trust boundaries |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture and trust boundaries |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Release phases and scope |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture Decision Records (ADRs) |
 | [docs/DEMO.md](docs/DEMO.md) | 10-minute synthetic walkthrough on the Compose stack |
