@@ -16,6 +16,7 @@ STATIC = HOUSEHOLD.parent / "static"
 OUTBOUND_LINKS = {"https://www.linkedin.com/in/don-huovinen-288399/", "https://github.com/dhuovinen/careback-health",
                   "https://www.kff.org/private-insurance/could-consumer-assistance-be-helpful-to-people-facing-medical-debt/",
                   "https://www.kff.org/affordable-care-act/the-average-marketplace-deductible-grew-by-about-1000-per-person-in-2026-with-more-enrollees-shifting-to-higher-deductible-plans-as-enhanced-tax-credits-expired/",
+                  "https://www.kff.org/medicare/medicare-program-integrity-efforts-to-reduce-improper-payments-fraud-waste-and-abuse/",
                   "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"}
 
 
