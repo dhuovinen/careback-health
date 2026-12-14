@@ -1,0 +1,3 @@
+# gitleaks false positives (reviewed 2026-12-14): a cookie max-age expression, not a secret
+6ece2d221f27facebebc7908158da9452bd2f96f:src/mhs/web/household/signup.py:generic-api-key:53
+src/mhs/web/household/signup.py:generic-api-key:53

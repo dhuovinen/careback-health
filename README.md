@@ -133,6 +133,8 @@ docker compose --profile test run --rm tests
 | [docs/UI_GUIDE.md](docs/UI_GUIDE.md) | Design tokens, typography, and findings language standards |
 | [schema/mhs-ingest.schema.json](schema/mhs-ingest.schema.json) | JSON Schema for ingest batches |
 
+Some documents named in the code and ADRs (`GCP_SETUP.md`, `OWNER_SETUP.md`, `SETUP.md`, `USER_TEST_GUIDE.md` and the go-to-market material under `docs/gtm/`) are the maintainer's runbooks for the hosted service at carebackhealth.com and are kept private. The `tools/gcp/` scripts are included and print every command with `--dry-run`.
+
 ---
 
 ## Where It’s Going & How to Help
