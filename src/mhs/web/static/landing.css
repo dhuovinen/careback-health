@@ -74,7 +74,7 @@ a { color: inherit; text-decoration: none; }
 .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; font-weight: 500; color: var(--muted-foreground); }
 .nav-links a:hover { color: var(--primary); }
 .nav-actions { display: flex; gap: 10px; align-items: center; }
-.nav-actions .signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 600; }
+.nav-actions .signin { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 600; white-space: nowrap; }
 .nav-actions .signin:hover { color: var(--primary); }
 .nav-actions .github { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: inherit; }
 .nav-actions .github:hover { color: var(--primary); }
@@ -211,7 +211,9 @@ p, li { text-wrap: pretty; }
   .wide { width: calc(100% - 32px); }
   .nav-links, .nav-actions .btn { display: none; }
   .nav-actions .or-signup { display: inline; }
-  .nav-actions { margin-left: auto; }
+  .nav-actions { margin-left: auto; gap: 0; }
+  .navbar { gap: 12px; }
+  .nav-actions .signin { padding: 0 2px; }
   .hero::after { background: none; }
   .hero-inner { display: block; min-height: 0; }
   .hero-copy { width: auto; padding: 36px 0 28px; }
