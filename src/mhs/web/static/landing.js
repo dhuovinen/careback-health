@@ -30,3 +30,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }), { threshold: 0.35 });
   document.querySelectorAll("[data-draw]").forEach((block) => watch.observe(block));
 });
+
+// The waitlist buttons (WLT-01, WLT-03). Without this script they load /welcome?from=<button>#start, which names the
+// button on the form. With it, on the landing page, the page scrolls to the form, the hidden field takes the button's
+// name and the email field takes the focus, so the visitor can type straight away.
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector(".waitlist-form");
+  if (!form) return;
+  const email = form.querySelector("#waitlist-email");
+  const source = form.querySelector('input[name="source"]');
+  document.querySelectorAll("a[data-waitlist]").forEach((link) => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    source.value = link.dataset.waitlist;
+    history.replaceState(null, "", "#start");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("start").scrollIntoView({ behavior: still ? "auto" : "smooth" });
+    email.focus({ preventScroll: true });
+  }));
+  if (location.hash === "#start") email.focus({ preventScroll: true });
+});

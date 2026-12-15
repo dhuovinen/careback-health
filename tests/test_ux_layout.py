@@ -273,6 +273,29 @@ def test_landing_page_is_root_for_visitors_release1(browser, release1):
 
 
 @pytest.mark.postgres
+@pytest.mark.parametrize("device,label", [(PHONE, "r1-375"), (DESKTOP, "r1-1280")])
+def test_join_the_waitlist_takes_the_visitor_to_the_form(browser, release1, device, label):
+    """WLT-01, WLT-04: Join the waitlist is in the header on a phone and a desktop (Sign in beside it where there's
+    room), and a tap lands in the email field with the button's name on the form, without leaving the page."""
+    server, _, _ = release1
+    context, page = open_page(browser, server, [], device)
+    assert page.goto(server.url + "/").status == 200
+    join = page.locator("header .btn.brand")
+    assert join.inner_text() == "Join the waitlist" and join.is_visible()
+    assert page.locator("header a.signin").is_visible() == (device is DESKTOP)
+    box = join.bounding_box()
+    assert box["x"] + box["width"] <= device["viewport"]["width"] - 16  # inside the page's margin
+    shot(page, f"{label}-waitlist-header.png")
+    join.click()
+    page.wait_for_function("() => document.activeElement && document.activeElement.id === 'waitlist-email'")
+    assert page.input_value('input[name="source"]') == "header" and page.url == server.url + "/#start"
+    page.locator(".hero-actions .btn.brand").click()
+    assert page.input_value('input[name="source"]') == "hero"
+    shot(page, f"{label}-waitlist-form.png")
+    context.close()
+
+
+@pytest.mark.postgres
 def test_tc_prv_12_5_social_sign_in_in_a_real_browser(browser, make_household):
     """The provider on another site (localhost, the app on 127.0.0.1), so the Strict session cookie and the policy
     behave as they will in production: sign in through the provider, then link an account from the Account page."""
@@ -446,6 +469,6 @@ def test_about_page_phone_and_desktop_release0(browser, release0):
         assert page.evaluate(SIDEWAYS) <= 0
         assert page.evaluate(SMALL_TARGETS) == []
         assert [a.get_attribute("href") for a in page.locator(".footer-links a").all()] == \
-            ["/welcome#visit", "/welcome#faq", "/about", "/"]
+            ["/welcome#visit", "/welcome#faq", "/about", "/", "https://github.com/dhuovinen/careback-health"]
         shot(page, f"{label}-about.png")
         context.close()

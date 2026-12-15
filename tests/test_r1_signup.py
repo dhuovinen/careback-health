@@ -445,6 +445,7 @@ def test_tc_prv_13_9_the_sign_in_page_open_and_closed(closed, app_db):
     assert "/signin/with/google" not in page.split("<form")[1].split("</form>")[0]  # links, not form posts
     landing = closed.client().get("/").text
     assert "Sign in or sign up" in landing and "sign up with your Google or Microsoft account" in landing
+    assert "Join the waitlist" not in landing and 'action="/waitlist"' not in landing  # WLT-06
 
     r = closed.client().get("/terms")
     assert r.status_code == 200 and "Terms of Service" in text(r) and TERMS_VERSION in text(r)

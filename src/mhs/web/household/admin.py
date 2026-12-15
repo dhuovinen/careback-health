@@ -11,6 +11,7 @@ Run inside the app container:
 """
 
 import argparse
+import csv
 import getpass
 import json
 import secrets
@@ -225,6 +226,7 @@ def main(argv: list[str] | None = None) -> None:
     w = sub.add_parser("waitlist", help="the landing page's waitlist (ADR-061): list the addresses, or remove one")
     w.add_argument("action", choices=["list", "remove", "count"])
     w.add_argument("--email", help="the address to remove")
+    w.add_argument("--csv", action="store_true", help="list as CSV with a header row, to paste into an email tool")
     c = sub.add_parser("require-code", help="whether members must enter the authenticator code (the admin screen "
                                             "does the same; ADR-049)")
     c.add_argument("state", choices=["on", "off", "status"])
@@ -277,9 +279,16 @@ def main(argv: list[str] | None = None) -> None:
                 print(f"Removed {args.email}." if waitlist.remove(args.email) else f"{args.email} isn't on the waitlist.")
             elif args.action == "count":
                 print(waitlist.count())
+            elif args.csv:
+                out = csv.writer(sys.stdout)
+                out.writerow(["email", "joined", "consent_version", "source"])
+                for row in waitlist.entries():
+                    out.writerow([row["email"], f"{row['joined_at']:%Y-%m-%d}", row["consent_version"],
+                                  row["source"] or ""])
             else:
                 for row in waitlist.entries():
-                    print(f"{row['email']}\t{row['joined_at']:%Y-%m-%d}\tconsent {row['consent_version']}")
+                    print(f"{row['email']}\t{row['joined_at']:%Y-%m-%d}\tconsent {row['consent_version']}"
+                          f"\tfrom {row['source'] or 'unknown'}")
         elif args.command == "require-code":
             features = Features(db)
             if args.state != "status":

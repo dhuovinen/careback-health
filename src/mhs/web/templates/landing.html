@@ -8,6 +8,7 @@
 {% from "_landing_chrome.html" import head, header, footer with context %}
 {% macro loop() %}<svg class="pen" aria-hidden="true" preserveAspectRatio="none"><use href="#loop"/></svg>{% endmacro %}
 {% set waitlist_state = request.query_params.get("waitlist", "") %}
+{% set waitlist_from = request.query_params.get("from", "") %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -29,8 +30,14 @@
         <h1>Somebody should check your medical bills. <em>Now somebody does.</em></h1>
         <p class="hero-lede">CareBack lines up your provider’s bill, your insurer’s explanation of benefits and what you paid, circles where they don’t agree, and helps you ask about it.</p>
         <div class="hero-actions">
+          {% if waitlist_open %}
+          {# WLT-03: while sign-up is closed the hero's first step is the waitlist; the sample stays one tap away. #}
+          <a class="btn brand" href="/welcome?from=hero#start" data-waitlist="hero">Join the waitlist {{ icon("arrow_right") }}</a>
+          <a class="btn quiet" href="#visit">See how it works</a>
+          {% else %}
           <a class="btn brand" href="#visit">Get started {{ icon("arrow_right") }}</a>
           <a class="btn quiet" href="#does">What CareBack does</a>
+          {% endif %}
         </div>
         <p class="hero-note">{{ icon("lock") }}The sample is fictional. No account needed to look.</p>
       </div>
@@ -214,10 +221,12 @@
       <div class="waitlist">
         {% if waitlist_state == "joined" %}
         <p class="waitlist-note" role="status">You’re on the list. We’ll email you when sign-up opens, and nothing else.</p>
+        <p class="waitlist-follow">While you wait, you can follow the build on <a href="https://www.linkedin.com/in/don-huovinen-288399/" rel="noopener noreferrer">Don’s LinkedIn</a>.</p>
         {% else %}
         {% if waitlist_state == "invalid" %}<p class="waitlist-note" role="alert">That doesn’t look like an email address. Please check it and try again.</p>{% endif %}
         {% if waitlist_state == "consent" %}<p class="waitlist-note" role="alert">Please tick the box so we can email you, then try again.</p>{% endif %}
         <form class="waitlist-form" method="post" action="/waitlist">{{ csrf_input() }}
+          <input type="hidden" name="source" value="{{ waitlist_from if waitlist_from in waitlist_sources else 'closing' }}">
           <label class="waitlist-label" for="waitlist-email">Your email address</label>
           <div class="waitlist-row">
             <input id="waitlist-email" name="email" type="email" autocomplete="email" maxlength="254" required>
