@@ -17,6 +17,8 @@ CONSENT_VERSION = "2026-11-26"
 CONSENT_TEXT = ("Email me when CareBack opens sign-up. I can ask to be removed at any time; "
                 "the privacy notice says how.")
 MAX_EMAIL = 254
+# The buttons that lead to the form (WLT-07); the form's own place is "closing". Anything else is stored as None.
+SOURCES = ("header", "hero", "closing", "about")
 EMAIL = re.compile(r"^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$")
 
 
@@ -30,10 +32,10 @@ class Waitlist:
     def __init__(self, db: Database):
         self.db = db
 
-    def join(self, email: str, consent_version: str = CONSENT_VERSION) -> None:
+    def join(self, email: str, consent_version: str = CONSENT_VERSION, source: str | None = None) -> None:
         with self.db.tx() as c:
-            c.execute("INSERT INTO app.waitlist (email, consent_version) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-                      (email, consent_version))
+            c.execute("INSERT INTO app.waitlist (email, consent_version, source) VALUES (%s, %s, %s) "
+                      "ON CONFLICT DO NOTHING", (email, consent_version, source if source in SOURCES else None))
 
     def count(self) -> int:
         with self.db.tx() as c:
@@ -41,7 +43,7 @@ class Waitlist:
 
     def entries(self) -> list[dict]:
         with self.db.tx() as c:
-            return c.execute("SELECT email, consent_version, joined_at FROM app.waitlist "
+            return c.execute("SELECT email, consent_version, joined_at, source FROM app.waitlist "
                              "ORDER BY joined_at").fetchall()
 
     def remove(self, email: str) -> bool:
@@ -52,7 +54,7 @@ class Waitlist:
 
 def add_waitlist(app: FastAPI, *, waitlist: Waitlist) -> None:
     @app.post("/waitlist")
-    def join(request: Request, email: str = Form(""), agree: str = Form("")):
+    def join(request: Request, email: str = Form(""), agree: str = Form(""), source: str = Form("")):
         # The app's guard already refuses posts from other sites. Nothing is stored without the tick.
         address = normalize(email)
         if address is None:
@@ -60,6 +62,8 @@ def add_waitlist(app: FastAPI, *, waitlist: Waitlist) -> None:
         elif agree != "yes":
             state = "consent"
         else:
-            waitlist.join(address)
+            waitlist.join(address, source=source)
             state = "joined"
-        return RedirectResponse(f"/welcome?waitlist={state}#start", status_code=303)
+        # Keep the button that brought them (WLT-07) when the form comes back with a problem.
+        back = f"&from={source}" if source in SOURCES and state != "joined" else ""
+        return RedirectResponse(f"/welcome?waitlist={state}{back}#start", status_code=303)

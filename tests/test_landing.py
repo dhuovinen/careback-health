@@ -86,6 +86,43 @@ def test_waitlist_keeps_an_address_only_with_the_tick(household):
     assert "You’re on the list." in shown and "pat@example.com" not in shown
     assert waitlist.remove("pat@example.com") and waitlist.count() == 0
 
+@pytest.mark.postgres
+def test_join_the_waitlist_leads_the_page_while_sign_up_is_closed(household):
+    """WLT-01 to WLT-03, WLT-05: the header's one filled button and the hero's first button lead to the form, each
+    naming itself; "Sign in" stays as a plain link. The About page's button goes to the home page's form."""
+    c = household.client()
+    page = c.get("/").text
+    header = page.split("<header")[1].split("</header>")[0]
+    assert '<a class="signin" href="/signin">Sign in</a>' in header
+    assert re.search(r'<a class="btn brand" href="/welcome\?from=header#start" data-waitlist="header">Join the '
+                     r'waitlist</a>', header)
+    assert 'href="/welcome?from=hero#start" data-waitlist="hero">Join the waitlist' in page
+    assert '<a class="btn quiet" href="#visit">See how it works</a>' in page and ">Get started" not in page
+    assert '<input type="hidden" name="source" value="closing">' in page
+    assert '<input type="hidden" name="source" value="hero">' in c.get("/welcome?from=hero").text
+    assert 'value="closing"' in c.get("/welcome?from=elsewhere").text  # only the known buttons
+    about = c.get("/about").text.split("<header")[1].split("</header>")[0]
+    assert 'href="/welcome?from=about#start" data-waitlist="about">Join the waitlist' in about
+
+
+@pytest.mark.postgres
+def test_waitlist_keeps_which_button_brought_the_visitor(household):
+    """WLT-07: the source is kept with the first join only, an unknown one is kept as nothing, and a form sent back
+    with a problem still names its button."""
+    from mhs.web.household.waitlist import Waitlist
+    c = household.client()
+    waitlist = Waitlist(household.accounts.db)
+    r = c.post("/waitlist", data={"email": "pat@example.com", "source": "hero"}, follow_redirects=False)
+    assert r.headers["location"] == "/welcome?waitlist=consent&from=hero#start"
+    c.post("/waitlist", data={"email": "pat@example.com", "agree": "yes", "source": "hero"})
+    c.post("/waitlist", data={"email": "pat@example.com", "agree": "yes", "source": "header"})
+    c.post("/waitlist", data={"email": "sam@example.com", "agree": "yes", "source": "<script>"})
+    assert {row["email"]: row["source"] for row in waitlist.entries()} == {"pat@example.com": "hero",
+                                                                           "sam@example.com": None}
+    joined = c.get("/welcome?waitlist=joined").text
+    assert "follow the build on" in joined and "linkedin.com/in/" in joined
+
+
 def test_page_reads_complete_without_its_script(release0):
     """The red pen and the documents lining up are only added by landing.js: the HTML itself has the loops drawn and
     no animation classes, and the pause button stays hidden until the script can work it."""
@@ -183,3 +220,23 @@ def test_release1_serves_the_icon_and_preview_image_without_sign_in(household):
     assert ico.status_code == 200 and ico.headers["content-type"] == "image/x-icon"
     text = c.get("/welcome").text
     assert 'rel="manifest"' in text and "/static/og-image.png" in text
+
+
+@pytest.mark.postgres
+def test_owner_lists_the_waitlist_as_csv(household, pgdb, tmp_path, monkeypatch, capsys):
+    """WLT-08: `mhs-admin waitlist list --csv` gives a header row and one row per address, with the button."""
+    from mhs.web.household import admin
+    from mhs.web.household.waitlist import Waitlist
+
+    monkeypatch.setenv("MHS_DATABASE_URL", pgdb.url("app"))
+    monkeypatch.setenv("MHS_KEY_FILE", str(tmp_path / "keys" / "app.kek"))
+    monkeypatch.setenv("MHS_OBJECTS_DIR", str(household.objects_dir))
+    waitlist = Waitlist(household.accounts.db)
+    waitlist.join("pat@example.com", source="hero")
+    waitlist.join("sam@example.com")
+    admin.main(["waitlist", "list", "--csv"])
+    rows = capsys.readouterr().out.splitlines()
+    assert rows[0] == "email,joined,consent_version,source"
+    assert [r.split(",")[0::3] for r in rows[1:]] == [["pat@example.com", "hero"], ["sam@example.com", ""]]
+    admin.main(["waitlist", "list"])
+    assert "from hero" in capsys.readouterr().out
