@@ -2,44 +2,47 @@
 {% block title %}Demo, step {{ n }}: {{ step.title }}{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{{ step.title }}</h1><span class="muted">Demo · step {{ n }} of {{ steps|length }}</span></div>
-{% if restarted %}<div class="alert info">This demo had timed out, so it started again. Add this step's documents to pick up where you were: the earlier steps come with them.</div>{% endif %}
+{% if restarted %}<div class="alert info">This demo had timed out, so it started again. Import this step's documents to pick up where you were: the earlier steps come with them.</div>{% endif %}
 
 <ol class="demo-steps" aria-label="Steps">
   {% for s in steps %}<li class="{{ 'current' if loop.index == n }}{{ ' done' if loop.index <= demo.added }}"><a href="/tour/{{ loop.index }}"{% if loop.index == n %} aria-current="step"{% endif %}><span class="demo-step-num">{{ loop.index }}</span><span class="demo-step-title">{{ s.title }}</span></a></li>{% endfor %}
 </ol>
 
-<section class="card section">
+<section class="demo-nudge" aria-labelledby="nudge-head">
+  {% if step.arrival %}<h2 id="nudge-head">{{ step.arrival }}</h2>{% endif %}
   <p class="flush">{{ step.story }}</p>
 </section>
 
 {% if papers %}
-<section class="section" aria-labelledby="papers-head">
-  <h2 id="papers-head">{{ 'The document' if papers|length == 1 else 'The documents' }}</h2>
+<div class="demo-arrivals section">
   <div class="demo-papers">
   {% for p in papers %}
-    <article class="demo-paper" aria-label="{{ p.title }} from {{ p.from }}">
-      <header class="demo-paper-head"><strong>{{ p.from }}</strong><span>{{ p.title }}</span></header>
-      {% if p.fields %}<dl class="demo-fields">{% for label, value in p.fields %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}
-      {% if p.table %}<div class="table-wrap"><table class="demo-table">
-        <thead><tr>{% for h in p.table.head %}<th{% if loop.index > 2 %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
-        <tbody>{% for row in p.table.rows %}<tr>{% for c in row %}<td{% if loop.index > 2 %} class="num"{% endif %}>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
-        {% if p.table.total %}<tfoot><tr>{% for c in p.table.total %}<td{% if loop.index > 2 %} class="num"{% endif %}>{{ c }}</td>{% endfor %}</tr></tfoot>{% endif %}
-      </table></div>{% endif %}
-      {% if p.note %}<p class="small muted flush">{{ p.note }}</p>{% endif %}
-      <p class="demo-stamp small">Sample document. Made up for the demo.</p>
-    </article>
+    <details class="demo-envelope"{% if uploaded %} open{% endif %}>
+      <summary><span class="demo-envelope-from">{{ p.from }}</span><span class="demo-envelope-what">{{ p.title }}</span><span class="demo-envelope-open">Open it</span></summary>
+      <article class="demo-paper" aria-label="{{ p.title }} from {{ p.from }}">
+        <header class="demo-paper-head"><strong>{{ p.from }}</strong><span>{{ p.title }}</span></header>
+        {% if p.fields %}<dl class="demo-fields">{% for label, value in p.fields %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}
+        {% if p.table %}<div class="table-wrap"><table class="demo-table">
+          <thead><tr>{% for h in p.table.head %}<th{% if loop.index > 2 %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in p.table.rows %}<tr>{% for c in row %}<td{% if loop.index > 2 %} class="num"{% endif %}>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+          {% if p.table.total %}<tfoot><tr>{% for c in p.table.total %}<td{% if loop.index > 2 %} class="num"{% endif %}>{{ c }}</td>{% endfor %}</tr></tfoot>{% endif %}
+        </table></div>{% endif %}
+        {% if p.note %}<p class="small muted flush">{{ p.note }}</p>{% endif %}
+        <p class="demo-stamp small">Sample document. Made up for the demo.</p>
+      </article>
+    </details>
   {% endfor %}
   </div>
-</section>
+  {% if reads and not uploaded %}
+  <div class="demo-import">
+    <p class="flush">Looks right? In the app you'd upload the PDF or a phone photo, or forward the email.</p>
+    <form method="post" action="/tour/{{ n }}/upload" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Import {{ 'it' if papers|length == 1 else 'them' }} into CareBack</button></form>
+  </div>
+  {% endif %}
+</div>
 {% endif %}
 
-{% if reads and not uploaded %}
-<section class="card section" aria-labelledby="upload-head">
-  <h2 id="upload-head">Send {{ 'it' if papers|length == 1 else 'them' }} to CareBack</h2>
-  <p>In the app you upload the PDF or a phone photo, or forward the email. Here one button does it.</p>
-  <form method="post" action="/tour/{{ n }}/upload" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Upload {{ 'this document' if papers|length == 1 else 'these documents' }}</button></form>
-</section>
-{% elif reads %}
+{% if reads and uploaded %}
 <section class="card section" id="read" aria-labelledby="reads-head">
   <h2 id="reads-head">What CareBack read</h2>
   <p class="small muted">Check these before they count. In the app you can correct any field here.</p>
@@ -55,11 +58,11 @@
 
 {% if added or not reads %}
 <section class="card section" id="look" aria-labelledby="look-head">
-  <h2 id="look-head">Now look</h2>
+  <h2 id="look-head">See what CareBack found</h2>
   {% if not reads and n > demo.added %}
   <form method="post" action="/tour/{{ n }}/add" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Bring in the earlier steps first</button></form>
   {% else %}
-  <ul class="demo-looks">{% for look in step.looks %}<li><a class="btn" href="{{ look.href }}">{{ look.label }} →</a> <span>{{ look.point }}</span></li>{% endfor %}</ul>
+  <ul class="demo-looks">{% for look in step.looks %}<li><a class="btn{{ ' primary' if loop.first }}" href="{{ look.href }}">{{ look.label }} →</a> <span>{{ look.point }}</span></li>{% endfor %}</ul>
   {% endif %}
   <p class="small muted flush">{{ step.lesson }}</p>
 </section>

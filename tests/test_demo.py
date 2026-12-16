@@ -75,15 +75,15 @@ def csrf(html: str) -> str:
 
 def test_the_tour_adds_each_step_and_every_link_stays_in_the_demo(r0):
     first = r0.get("/demo/tour", follow_redirects=True)
-    assert first.url.path == "/demo/tour/1" and "Meet the household" in first.text
+    assert first.url.path == "/demo/tour/1" and "Meet your plan" in first.text
     assert "Nothing here is saved to any account" in first.text
     token = csrf(first.text)
     total = len(demo_story.story())
     for n in range(1, total + 1):
         page = r0.post(f"/demo/tour/{n}/add", data={"csrf_token": token}, follow_redirects=True)
         assert page.status_code == 200 and page.url.path == f"/demo/tour/{n}"
-        assert "Now look" in page.text
-        for href in re.findall(r'class="btn" href="(/[^"]+)"', page.text):
+        assert "See what CareBack found" in page.text
+        for href in re.findall(r'class="btn[^"]*" href="(/[^"]+)"', page.text):
             assert href.startswith("/demo/"), href
             assert r0.get(href).status_code == 200, href
     for path in ("/demo/", "/demo/visits", "/demo/visits/v-follow", "/demo/providers", "/demo/cases", "/demo/tax",
@@ -99,13 +99,14 @@ def test_a_step_is_uploaded_then_read_then_confirmed(r0):
     """The document arrives first, then the tour shows what CareBack read, then the member confirms it."""
     page = r0.get("/demo/tour/2")
     token = csrf(page.text)
+    assert "Your EOB from Example Health just arrived." in page.text and "Open it" in page.text
     assert "/demo/tour/2/upload" in page.text and "What CareBack read" not in page.text
-    assert "/demo/tour/2/add" not in page.text and "Now look" not in page.text
+    assert "/demo/tour/2/add" not in page.text and "See what CareBack found" not in page.text
     read = r0.post("/demo/tour/2/upload", data={"csrf_token": token}, follow_redirects=True)
-    assert "What CareBack read" in read.text and "/demo/tour/2/add" in read.text and "Now look" not in read.text
+    assert "What CareBack read" in read.text and "/demo/tour/2/add" in read.text and "See what CareBack found" not in read.text
     assert "Maple Street" not in r0.get("/demo/visits").text  # read, not yet confirmed
     done = r0.post("/demo/tour/2/add", data={"csrf_token": token}, follow_redirects=True)
-    assert "Now look" in done.text and "Added to the demo household" in done.text
+    assert "See what CareBack found" in done.text and "Added to the demo household" in done.text
     assert "Maple Street" in r0.get("/demo/visits").text
     assert r0.post("/demo/tour/2/upload", data={"csrf_token": "forged"}).status_code == 403
 
@@ -129,7 +130,7 @@ def test_visitors_have_their_own_demo_and_forged_posts_are_refused(r0):
     other = TestClient(r0.app)
     assert other.get("/demo/visits/v-follow", follow_redirects=False).headers["location"] == "/demo/tour"
     assert other.post("/demo/tour/4/add", data={"csrf_token": token}, follow_redirects=False).status_code in (303, 403)
-    assert "Maple Street" not in other.get("/demo/tour/1").text.split("Meet the household")[0]
+    assert "Maple Street" not in other.get("/demo/tour/1").text.split("Meet your plan")[0]
 
 
 def test_cookies_and_redirects_stay_under_the_prefix(r0):
@@ -173,7 +174,7 @@ def test_release_1_demo_needs_no_sign_in_and_leaves_households_alone(household, 
     from mhs.data.household_store import HouseholdStore
     visitor = household.client()
     tour = visitor.get("/demo/tour", follow_redirects=True)
-    assert tour.status_code == 200 and "Meet the household" in tour.text
+    assert tour.status_code == 200 and "Meet your plan" in tour.text
     token = csrf(tour.text)
     assert visitor.post("/demo/tour/9/add", data={"csrf_token": token}).status_code == 200
     assert visitor.get("/demo/visits/v-follow").status_code == 200

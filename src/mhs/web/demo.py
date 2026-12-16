@@ -312,7 +312,8 @@ def create_demo_app(cookie_secure: bool = False, demos: Demos | None = None) -> 
         response = templates.TemplateResponse(request, "demo_tour.html", {
             "steps": steps, "n": n, "step": step, "papers": [paper(steps, d) for d in step.documents],
             "reads": reads(steps, step), "added": demo.added >= n,
-            "uploaded": demo.added >= n or n in demo.uploaded, "restarted": fresh and n > 1})
+            "uploaded": demo.added >= n or n in demo.uploaded,
+            "restarted": fresh and n > 1 and COOKIE in request.cookies})
         if fresh:
             set_cookie(response, demo)
         return response

@@ -804,3 +804,16 @@ table.tl { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .demo-looks { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .6rem; }
 .demo-looks li { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
 @media (max-width: 860px) { .demo-steps a { min-height: 44px; } .demo-bar .btn { min-height: 44px; } }
+.demo-nudge { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.demo-nudge h2 { font-size: 1.25rem; margin-bottom: .25rem; }
+.demo-envelope > summary { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: .9rem 1.1rem; box-shadow: var(--shadow); min-height: 44px; }
+.demo-envelope > summary::-webkit-details-marker { display: none; }
+.demo-envelope > summary:hover { border-color: var(--accent); }
+.demo-envelope-from { font-family: var(--font-display); font-weight: 700; }
+.demo-envelope-what { grid-row: 2; color: var(--muted); font-size: .9rem; }
+.demo-envelope-open { grid-row: 1 / span 2; grid-column: 2; font-weight: 600; color: var(--accent); }
+.demo-envelope[open] > summary { display: none; }
+.demo-import { margin-top: 1rem; display: grid; gap: .5rem; }
+.demo-arrivals:has(.demo-envelope) .demo-import { display: none; }
+.demo-arrivals:has(.demo-envelope[open]) .demo-import { display: grid; }

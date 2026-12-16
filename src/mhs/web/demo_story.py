@@ -32,10 +32,11 @@ class Look:
 class Step:
     slug: str
     title: str
-    story: str  # what happened in the household's life
+    story: str  # what to do now, said to the visitor as the household's member
     records: dict = field(default_factory=dict)  # ingest-file sections that arrive with the step
     documents: list[dict] = field(default_factory=list)  # the mock paper: [{"id", "kind", "from", "title"}]
     looks: list[Look] = field(default_factory=list)
+    arrival: str = ""  # what just came in: the step's opening line
     lesson: str = ""  # what CareBack does for the member here, in one or two sentences
 
 
@@ -80,9 +81,10 @@ def story(today: date | None = None) -> list[Step]:
 
     steps = [
         Step(
-            "setup", "Meet the household",
-            f"{MEMBER} has a high-deductible plan from {INSURER}: a $1,700 deductible, then 20% coinsurance, and an "
-            "HSA to pay with. In the real app you add this once in Settings, or scan the insurance card.",
+            "setup", "Meet your plan",
+            "You're Riley Sample, on an Example Health plan with a $1,700 deductible and an HSA. Open the "
+            "card and import it into CareBack: every bill from now on is checked against this plan.",
+            arrival="Your insurance card came in the mail.",
             records={"members": [{"id": "mem-riley", "name": MEMBER, "relationship": "self"}],
                      "plans": _plans(years),
                      "accounts": [{"id": "acct-hsa", "name": "HSA", "type": "hsa"},
@@ -92,10 +94,10 @@ def story(today: date | None = None) -> list[Step]:
                                                  "which every later check is measured against.")],
             lesson="CareBack checks each bill against the plan you actually have, so it starts with the plan."),
         Step(
-            "eob", "An EOB arrives",
-            "Two weeks after a sick visit, the insurer's Explanation of Benefits comes in the mail. It isn't a bill: "
-            "it says the clinic agreed to take $140.00 for a $250.00 visit, and that the $140.00 counts toward the "
-            "deductible.",
+            "eob", "Your EOB arrived",
+            "It's about your sick visit two weeks ago. Open it and import it into CareBack. It isn't a bill: "
+            "it's the insurer's word on what you owe.",
+            arrival="Your EOB from Example Health just arrived.",
             records={"providers": [_provider("prov-maple")],
                      "visits": [visit("v-sick", visit_a, "prov-maple", "provider_visit", "Office visit, sinus infection")],
                      "documents": [{
@@ -114,8 +116,9 @@ def story(today: date | None = None) -> list[Step]:
             lesson="The EOB is the insurer's word on what you owe. CareBack keeps it beside the visit so the bill can "
                    "be checked against it."),
         Step(
-            "bill-matches", "The bill agrees",
-            "The clinic's statement arrives asking for $140.00, the same as the EOB. This is how it should go.",
+            "bill-matches", "The clinic's bill is here",
+            "Open it and import it. CareBack will check it against the EOB you just added.",
+            arrival="Maple Street Family Medicine sent you a statement.",
             records={"documents": [{
                 "id": "bill-maple-1", "type": "provider_bill", "date": ago(170), "due_date": ago(140),
                 "provider_id": "prov-maple", "network_status_shown": "in_network", "balance_due": 140.0,
@@ -128,9 +131,9 @@ def story(today: date | None = None) -> list[Step]:
                                                             "$140.00 owed.")],
             lesson="When the three records line up, CareBack says so plainly and you can pay with confidence."),
         Step(
-            "discrepancy", "A bill that skips the network discount",
-            "A follow-up visit. The EOB says the agreed rate is $100.00. The clinic's next statement charges the "
-            "full $180.00 instead, and adds it to the earlier $140.00 for a $320.00 balance.",
+            "discrepancy", "Two more envelopes",
+            "Open both and import them. Watch what the clinic asks for the follow-up visit.",
+            arrival="An EOB for your follow-up visit and a new statement from the clinic arrived.",
             records={"visits": [visit("v-follow", visit_b, "prov-maple", "provider_visit", "Follow-up visit")],
                      "documents": [
                          {"id": "eob-follow", "type": "eob", "date": ago(136), "plan_id": plan_of(visit_b),
@@ -160,9 +163,10 @@ def story(today: date | None = None) -> list[Step]:
             lesson="This is the error CareBack exists to catch: a missed network adjustment, shown with the exact "
                    "lines that disagree."),
         Step(
-            "hsa", "Paid from the HSA before checking",
-            "Before the review, the whole $320.00 statement was paid with the HSA card. The HSA's transaction export "
-            "shows it.",
+            "hsa", "Your HSA statement",
+            "You paid the clinic's whole $320.00 balance with your HSA card before anyone checked it. Import "
+            "the transactions and see what CareBack makes of that payment.",
+            arrival="Your HSA administrator's transactions are in.",
             records={"documents": [{
                 "id": "pay-maple", "type": "payment", "date": ago(118), "provider_id": "prov-maple",
                 "account_id": "acct-hsa", "amount": 320.0, "reference": "HSA-XMP-5521",
@@ -175,8 +179,9 @@ def story(today: date | None = None) -> list[Step]:
                                                                         "clinic in one running balance.")],
             lesson="CareBack follows the money too: what you paid, from which account, against what you owed."),
         Step(
-            "early-bill", "Billed before insurance processed",
-            "A knee MRI. Northside Imaging sends a bill for the full $900.00, but no EOB has come yet.",
+            "early-bill", "A $900 bill for your MRI",
+            "No EOB has come for it yet. Open the bill and import it before you think about paying.",
+            arrival="Northside Imaging sent a $900.00 bill for your knee MRI.",
             records={"providers": [_provider("prov-north")],
                      "visits": [visit("v-mri", visit_mri, "prov-north", "service", "Knee MRI")],
                      "documents": [{
@@ -192,9 +197,10 @@ def story(today: date | None = None) -> list[Step]:
             lesson="A bill with no EOB may never have gone through insurance. CareBack points that out so you can "
                    "ask before you pay the full price."),
         Step(
-            "waiting", "A recent visit, EOB not here yet",
-            "A skin check last week. The clinic's after-visit summary is in the patient portal, but the insurer "
-            "hasn't decided the claim yet, so there's nothing to pay.",
+            "waiting", "Back from the dermatologist",
+            "Your skin check was last week and the insurer hasn't decided the claim yet. Import the summary "
+            "so CareBack watches for the EOB.",
+            arrival="Your after-visit summary from Clearview Dermatology is in the patient portal.",
             records={"providers": [_provider("prov-clear")],
                      "visits": [visit("v-skin", visit_skin, "prov-clear", "provider_visit", "Skin check")]},
             documents=[{"id": "v-skin", "kind": "summary", "from": PROVIDERS["prov-clear"]["name"],
@@ -204,9 +210,10 @@ def story(today: date | None = None) -> list[Step]:
             lesson="CareBack keeps track of visits still waiting on the insurer, and tells you when one has waited "
                    "too long."),
         Step(
-            "receipt", "Store receipts the HSA might cover",
-            "Vitamins from the pharmacy, paid on a personal card. Some health purchases can be paid from an HSA; "
-            "some can't.",
+            "receipt", "A pharmacy receipt",
+            "Vitamins, paid on your personal card. Import the receipt and see whether your HSA might cover "
+            "them.",
+            arrival="You kept the receipt from Corner Pharmacy.",
             records={"providers": [_provider("prov-corner")],
                      "visits": [visit("v-shop", visit_shop, "prov-corner", "supplements", "Vitamin D and magnesium")],
                      "documents": [
@@ -222,9 +229,10 @@ def story(today: date | None = None) -> list[Step]:
                                                "as possibilities, never tax advice.")],
             lesson="CareBack keeps the receipts and flags what might be HSA-eligible, with the reasons."),
         Step(
-            "dispute", "Raise the discrepancy",
-            "Back to the follow-up visit's $80.00. Open a case from the finding, draft the billing-correction letter "
-            "and log the call. In the demo, nothing is sent and nothing is kept.",
+            "dispute", "Ask for your $80 back",
+            "Open the follow-up visit and choose Ask Maple Street Family Medicine. CareBack opens a case and "
+            "drafts the letter from the evidence. In the demo nothing is sent.",
+            arrival="The clinic overcharged you $80.00 on the follow-up visit.",
             looks=[Look("/visits/v-follow", "The follow-up visit", "Choose Open a case beside the finding, then "
                                                                    "draft the letter."),
                    Look("/cases", "Cases", "Every open dispute with its deadline and next step.")],
