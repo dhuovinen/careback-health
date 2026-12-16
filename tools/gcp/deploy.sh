@@ -144,6 +144,13 @@ vault() {
     --set-env-vars="MHS_HOST=0.0.0.0,MHS_VAULT_PORT=$VAULT_PORT,$(db_env mhs_vault),\
 MHS_VAULT_TOKEN_FILE=$VAULT_TOKEN_FILE,MHS_KEYS=kms,MHS_KMS_KEY=$(kms_key vault)" \
     --set-secrets="$DB_PASSWORD_FILE=mhs-db-vault-password:latest,$VAULT_TOKEN_FILE=mhs-vault-token:latest"
+  to_latest mhs-vault
+}
+
+# A deploy creates a new revision, but traffic that was ever pinned to a named revision (for example with a
+# --tag, or from the console) stays on it, and the site keeps serving the old code. Send all of it to the newest.
+to_latest() {
+  run gcloud run services update-traffic "$1" --to-latest --region="$REGION" "${P[@]}"
 }
 
 app() {
@@ -158,6 +165,7 @@ app() {
     --cpu=1 --memory=2Gi --cpu-boost --min-instances=0 --max-instances=2 --concurrency=20 --timeout=300 \
     --set-env-vars="$(app_env),MHS_VAULT_URL=$VAULT_URL,MHS_VAULT_TOKEN_FILE=$VAULT_TOKEN_FILE,MHS_REDIRECT_OTHER_HOSTS=1" \
     --set-secrets="$DB_PASSWORD_FILE=mhs-db-app-password:latest,$VAULT_TOKEN_FILE=mhs-vault-token:latest$SIGNIN_SECRETS"
+  to_latest mhs-app
 }
 
 worker() {
