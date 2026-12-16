@@ -2,7 +2,7 @@
 {% block title %}Admin{% endblock %}
 {% block content %}
 <div class="page-head"><h1>Admin</h1></div>
-<p class="muted small">Settings for the whole service. Only owners see this page, and it shows no household's records.</p>
+<p class="muted small">Settings for the whole service. Only owners see this page, and it shows no household's records: only counts, and the feedback members chose to send.</p>
 {% if error %}<p class="alert bad">{{ error }}</p>{% endif %}
 <div class="grid two">
   <section class="card">
@@ -99,6 +99,28 @@
       </tbody>
     </table>
   </div>
+</section>
+<section class="card section feedback-list" id="feedback">
+  <h2>Feedback</h2>
+  <p class="small muted">What members sent with "Send feedback": <strong>{{ feedback_counts.new }}</strong> new of <strong>{{ feedback_counts.total }}</strong>. The newest {{ feedback_shown }} are here; <code>mhs-admin feedback list --csv</code> has them all. An email shows only where the member said you may write to them.</p>
+  {% if feedback %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>When (UTC)</th><th>From</th><th>Screen</th><th>Feedback</th><th></th></tr></thead>
+      <tbody>
+      {% for f in feedback %}
+        <tr>
+          <td class="small">{{ f.created_at.strftime('%Y-%m-%d %H:%M') }}{% if f.status == 'new' %}<br><span class="chip warn">New</span>{% endif %}</td>
+          <td>{{ f.display_name }}{% if f.email %}<br><a class="small" href="mailto:{{ f.email }}">{{ f.email }}</a>{% endif %}</td>
+          <td><strong>{{ f.screen_label }}</strong>{% if f.page_path %}<br><code class="small">{{ f.page_path }}</code>{% endif %}<br><span class="small muted">{{ f.viewport or 'size not known' }}{% if f.app_version %} · {{ f.app_version }}{% endif %}</span></td>
+          <td><span class="small muted">{{ feedback_categories.get(f.category, f.category) }}</span><div class="message">{{ f.message }}</div></td>
+          <td><form method="post" action="/admin/feedback/{{ f.id }}">{{ csrf_input() }}<input type="hidden" name="status" value="{{ 'done' if f.status == 'new' else 'new' }}"><button class="btn small" type="submit">{{ 'Mark done' if f.status == 'new' else 'Mark new' }}</button></form></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="muted">No feedback yet.</p>{% endif %}
 </section>
 <section class="card section">
   <h2>Changes</h2>

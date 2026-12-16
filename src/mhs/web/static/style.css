@@ -776,3 +776,9 @@ table.tl { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .tl td:nth-child(5):not(.empty)::before { content: "You owe after: "; color: var(--muted); font-family: var(--font-text); font-weight: 400; }
   .tl td.empty { display: none; }
 }
+
+/* PLT-10: the feedback form and the admin screen's feedback list */
+.feedback-form { max-width: 42rem; }
+.feedback-form label.grow, .feedback-form label.grow textarea { width: 100%; }
+.feedback-context ul { margin: .4rem 0; padding-left: 1.2rem; }
+.feedback-list .message { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 40rem; }
