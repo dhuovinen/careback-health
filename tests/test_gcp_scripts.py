@@ -311,6 +311,16 @@ def test_deploy_keeps_the_main_address_and_forwards_other_hosts(fake_bin):
                       PUBLIC_URL="https://app.myhealthspend.com") == "https://app.myhealthspend.com"
 
 
+def test_deploy_sends_all_traffic_to_the_new_revision(fake_bin):
+    """A revision pinned in the traffic split would keep serving old code after a deploy (2026-12-16)."""
+    cmds = dry_run(fake_bin, "deploy.sh", "app", "vault")
+    for service in ("mhs-app", "mhs-vault"):
+        deployed = next(i for i, c in enumerate(cmds) if c[:4] == ["gcloud", "run", "deploy", service])
+        moved = next(i for i, c in enumerate(cmds)
+                     if c[:5] == ["gcloud", "run", "services", "update-traffic", service] and "--to-latest" in c)
+        assert deployed < moved
+
+
 def test_deploy_runs_migrate_before_the_services(fake_bin):
     cmds = dry_run(fake_bin, "deploy.sh")
     migrate = cmds.index(one(cmds, "gcloud", "run", "jobs", "execute", "mhs-migrate"))
