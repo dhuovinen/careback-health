@@ -95,6 +95,21 @@ def test_the_tour_adds_each_step_and_every_link_stays_in_the_demo(r0):
     assert "Discrepancy" in r0.get("/demo/visits/v-follow").text
 
 
+def test_a_step_is_uploaded_then_read_then_confirmed(r0):
+    """The document arrives first, then the tour shows what CareBack read, then the member confirms it."""
+    page = r0.get("/demo/tour/2")
+    token = csrf(page.text)
+    assert "/demo/tour/2/upload" in page.text and "What CareBack read" not in page.text
+    assert "/demo/tour/2/add" not in page.text and "Now look" not in page.text
+    read = r0.post("/demo/tour/2/upload", data={"csrf_token": token}, follow_redirects=True)
+    assert "What CareBack read" in read.text and "/demo/tour/2/add" in read.text and "Now look" not in read.text
+    assert "Maple Street" not in r0.get("/demo/visits").text  # read, not yet confirmed
+    done = r0.post("/demo/tour/2/add", data={"csrf_token": token}, follow_redirects=True)
+    assert "Now look" in done.text and "Added to the demo household" in done.text
+    assert "Maple Street" in r0.get("/demo/visits").text
+    assert r0.post("/demo/tour/2/upload", data={"csrf_token": "forged"}).status_code == 403
+
+
 def test_nothing_reaches_the_app_or_its_data_folder(r0, tmp_path):
     token = csrf(r0.get("/demo/tour/1").text)
     r0.post("/demo/tour/9/add", data={"csrf_token": token})

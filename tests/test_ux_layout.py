@@ -223,6 +223,9 @@ def test_demo_walkthrough_on_phone_and_desktop(browser, tmp_path):
         context.close()
         context, page = open_page(browser, server, [], DESKTOP)
         page.goto(server.url + "/demo/tour/4")
+        page.locator("form[action='/demo/tour/4/upload'] button").click()
+        page.wait_for_url("**/demo/tour/4#read")
+        assert page.locator("form[action='/demo/tour/4/add']").is_visible()
         page.locator("form[action='/demo/tour/4/add'] button").click()
         page.wait_for_url("**/demo/tour/4#look")
         assert page.evaluate(SIDEWAYS) <= 0

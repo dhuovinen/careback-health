@@ -1,8 +1,8 @@
 """The demo walkthrough (ADR-064): the real pages over a made-up household that lives only in memory.
 
 `/demo/tour` steps a visitor through the story in `demo_story.py`. Each step shows the mock documents that arrive
-(an EOB, a statement, an HSA export, a receipt), what CareBack reads from them, and a button that adds them, after
-which the visitor opens the real pages (Home, the visit, the ledger, Cases) to see what changed. The pages are
+(an EOB, a statement, an HSA export, a receipt) with an Upload button, then what CareBack read from them with a
+Confirm button that adds them, as a real upload goes. Then the visitor opens the real pages (Home, the visit, the ledger, Cases) to see what changed. The pages are
 `add_pages` mounted over a `MemoryStore`, so they behave exactly like the app, but:
 
 - nothing reaches a database, a file, the vault, the worker queue or anyone's household: a demo has no session,
@@ -44,6 +44,7 @@ class Demo:
     today: date
     store: MemoryStore = field(default_factory=MemoryStore)
     added: int = 0  # steps whose documents have been added
+    uploaded: set[int] = field(default_factory=set)  # steps whose documents were uploaded, waiting to be confirmed
     previews: dict = field(default_factory=dict)
     touched: float = field(default_factory=time.monotonic)
 
@@ -310,10 +311,21 @@ def create_demo_app(cookie_secure: bool = False, demos: Demos | None = None) -> 
         step = steps[n - 1]
         response = templates.TemplateResponse(request, "demo_tour.html", {
             "steps": steps, "n": n, "step": step, "papers": [paper(steps, d) for d in step.documents],
-            "reads": reads(steps, step), "added": demo.added >= n, "restarted": fresh and n > 1})
+            "reads": reads(steps, step), "added": demo.added >= n,
+            "uploaded": demo.added >= n or n in demo.uploaded, "restarted": fresh and n > 1})
         if fresh:
             set_cookie(response, demo)
         return response
+
+    @app.post("/tour/{n}/upload")
+    def upload(request: Request, n: int, csrf_token: str = Form("")):
+        """The step's documents arrive: the tour then shows what CareBack read, to confirm (as after an upload)."""
+        demo = host.demo(request)
+        host.check_form(request, {"csrf_token": csrf_token})
+        if not 1 <= n <= len(demo.steps):
+            raise HTTPException(404)
+        demo.uploaded.add(n)
+        return RedirectResponse(f"/tour/{n}#read", status_code=303)
 
     @app.post("/tour/{n}/add")
     def add(request: Request, n: int, csrf_token: str = Form("")):

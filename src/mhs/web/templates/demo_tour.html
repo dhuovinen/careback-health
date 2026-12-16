@@ -33,17 +33,22 @@
 </section>
 {% endif %}
 
-{% if reads %}
-<section class="card section" aria-labelledby="reads-head">
-  <h2 id="reads-head">What CareBack reads from {{ 'it' if papers|length == 1 else 'them' }}</h2>
-  <p class="small muted">In the app you upload a PDF or a photo, or forward the email, and check these fields before they count. Here they're read for you.</p>
+{% if reads and not uploaded %}
+<section class="card section" aria-labelledby="upload-head">
+  <h2 id="upload-head">Send {{ 'it' if papers|length == 1 else 'them' }} to CareBack</h2>
+  <p>In the app you upload the PDF or a phone photo, or forward the email. Here one button does it.</p>
+  <form method="post" action="/tour/{{ n }}/upload" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Upload {{ 'this document' if papers|length == 1 else 'these documents' }}</button></form>
+</section>
+{% elif reads %}
+<section class="card section" id="read" aria-labelledby="reads-head">
+  <h2 id="reads-head">What CareBack read</h2>
+  <p class="small muted">Check these before they count. In the app you can correct any field here.</p>
   <ul class="kv">{% for label, value in reads %}<li><span>{{ label }}</span><span>{{ value }}</span></li>{% endfor %}</ul>
   {% if added %}
-  <p class="good-ink"><strong>Added to the demo household.</strong></p>
+  <p class="good-ink"><strong>Added to the demo household's visits.</strong></p>
   {% else %}
-  <p>In the app, this is the last step of an upload: you check what was read, then add it to your visits. Here the button adds {{ 'it' if papers|length == 1 else 'them' }} to the made-up household so the pages update.</p>
-  <form method="post" action="/tour/{{ n }}/add" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Upload {{ 'this' if papers|length == 1 else 'these' }} to the demo</button></form>
-  {% if n > demo.added + 1 %}<p class="small muted">Steps {{ demo.added + 1 }} to {{ n - 1 }} come in with it.</p>{% endif %}
+  <form method="post" action="/tour/{{ n }}/add" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Confirm and add to my visits</button></form>
+  {% if n > demo.added + 1 %}<p class="small muted">The documents from steps {{ demo.added + 1 }} to {{ n - 1 }} come in with it.</p>{% endif %}
   {% endif %}
 </section>
 {% endif %}
