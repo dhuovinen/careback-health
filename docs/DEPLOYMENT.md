@@ -12,6 +12,8 @@ These need your Google account and decisions; nothing in the repository can do t
 4. **A Document AI Enterprise OCR processor** in each project; its resource name goes in `MHS_DOCAI_PROCESSOR`.
 5. **An Anthropic API key** under a data-processing agreement (ADR-028), only if AI extraction will be turned on; it goes in Secret Manager, never in the repository.
 
+If a deploy succeeds but the site still shows old content, follow [DEPLOY_TROUBLESHOOTING.md](DEPLOY_TROUBLESHOOTING.md).
+
 ## Services
 
 | Local (compose) | Google Cloud | Notes |
