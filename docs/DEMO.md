@@ -1,5 +1,7 @@
 # Demo: Release 1 on a laptop
 
+For a demo with no setup at all, open `/demo/tour` on any running app: nine steps with sample EOBs and bills on a made-up household that lives in memory and is never saved (ADR-064).
+
 For the whole app, including the Release 2 features and staging, see [USER_TEST_GUIDE.md](USER_TEST_GUIDE.md). A ten-minute walkthrough of CareBack on the local Docker Compose stack, with made-up documents in [`samples/demo/`](../samples/demo/). Every name, number and address in them is synthetic; never demo with the real `data/` folder.
 
 ## The story

@@ -776,3 +776,31 @@ table.tl { width: 100%; border-collapse: collapse; font-size: .92rem; }
   .tl td:nth-child(5):not(.empty)::before { content: "You owe after: "; color: var(--muted); font-family: var(--font-text); font-weight: 400; }
   .tl td.empty { display: none; }
 }
+
+/* Demo walkthrough (ADR-064): a bar that says it's made up, the steps, and the mock paper documents. */
+.demo-bar { background: var(--warn-soft); color: var(--text); border-bottom: 1px solid var(--border); }
+.demo-bar .inner { max-width: 1180px; margin: 0 auto; padding: .5rem 16px; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+.demo-bar-links { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.demo-steps { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem; counter-reset: none; }
+.demo-steps a { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: .85rem; }
+.demo-steps a:hover { text-decoration: none; color: var(--text); }
+.demo-steps .done a { color: var(--good); border-color: var(--good); }
+.demo-steps .current a { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.demo-step-num { font-family: var(--font-display); font-weight: 700; }
+.demo-papers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.demo-paper { background: #fffdf8; color: #151f30; border: 1px solid #d9dee7; border-radius: 3px; padding: 1.1rem 1.2rem; box-shadow: 0 2px 6px rgba(16, 24, 40, .12); }
+.demo-paper-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid #151f30; padding-bottom: .4rem; margin-bottom: .75rem; font-family: var(--font-display); }
+.demo-paper-head span { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: #58616f; }
+.demo-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .35rem 1rem; margin: 0 0 .75rem; }
+.demo-fields dt { font-size: .75rem; color: #58616f; }
+.demo-fields dd { margin: 0; font-size: .9rem; }
+.demo-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-bottom: .5rem; }
+.demo-table th, .demo-table td { padding: .3rem .4rem; border-bottom: 1px solid #d9dee7; text-align: left; vertical-align: top; }
+.demo-table th.num, .demo-table td.num { text-align: right; }
+.demo-table td:first-child { white-space: nowrap; }
+.demo-table tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid #151f30; }
+.demo-paper .muted { color: #58616f; }
+.demo-stamp { margin: .5rem 0 0; color: #9a5b00; font-weight: 600; }
+.demo-looks { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .6rem; }
+.demo-looks li { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+@media (max-width: 860px) { .demo-steps a { min-height: 44px; } .demo-bar .btn { min-height: 44px; } }

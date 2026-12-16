@@ -197,6 +197,44 @@ def test_tc_ux_10_1_phone_release0(browser, release0):
     context.close()
 
 
+DEMO_PAGES = [f"/demo/tour/{n}" for n in range(1, 10)] + ["/demo/", "/demo/visits/v-follow", "/demo/visits/v-skin",
+                                                           "/demo/cases", "/demo/tax", "/demo/missing-page"]
+
+
+def test_demo_walkthrough_on_phone_and_desktop(browser, tmp_path):
+    """ADR-064: the tour and the demo's pages pass the phone rules, the bar fits, and the paper doesn't overflow."""
+    server = Server(create_app(Config(data_dir=tmp_path / "data")))
+    try:
+        context, page = open_page(browser, server, [], PHONE)
+        page.goto(server.url + "/demo/tour/1")
+        page.goto(server.url + "/demo/tour/9")
+        page.locator("form[action='/demo/tour/9/add'] button").click()
+        page.wait_for_url("**/demo/tour/9#look")
+        problems = {}
+        for path in DEMO_PAGES:
+            response = page.goto(server.url + path)
+            assert response.status == (404 if "missing" in path else 200), path
+            found = page.evaluate(SIDEWAYS)
+            small = page.evaluate(SMALL_TARGETS)
+            if found > 0 or small:
+                problems[path] = [f"sideways {found}px"] * (found > 0) + small
+            shot(page, f"demo-375{path.replace('/', '_')}.png")
+        assert not problems, "\n".join(f"{p}: {f}" for p, f in problems.items())
+        context.close()
+        context, page = open_page(browser, server, [], DESKTOP)
+        page.goto(server.url + "/demo/tour/4")
+        page.locator("form[action='/demo/tour/4/add'] button").click()
+        page.wait_for_url("**/demo/tour/4#look")
+        assert page.evaluate(SIDEWAYS) <= 0
+        shot(page, "demo-1280-tour-4.png")
+        page.goto(server.url + "/demo/visits/v-follow")
+        assert page.locator(".demo-bar").is_visible()
+        shot(page, "demo-1280-visit.png")
+        context.close()
+    finally:
+        server.stop()
+
+
 def test_ing_11_getting_started_offers_the_scan_on_phone_and_desktop(browser, tmp_path):
     """The plan step's two buttons (scan the card, or type it in) fit at 375 and 1280 px, on an empty household."""
     server = Server(create_app(Config(data_dir=tmp_path / "data")))

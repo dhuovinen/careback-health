@@ -116,6 +116,7 @@ docker compose --profile test run --rm tests
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Release phases and scope |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture Decision Records (ADRs) |
 | [docs/DEMO.md](docs/DEMO.md) | 10-minute synthetic walkthrough on the Compose stack |
+| `/demo/tour` (in the app) | Self-guided tour of a made-up household, kept in memory and never saved (ADR-064) |
 | [docs/TESTING.md](docs/TESTING.md) | Test strategy, user scenarios, and accuracy benchmarks |
 | [docs/UI_GUIDE.md](docs/UI_GUIDE.md) | Design tokens, typography, and findings language standards |
 | [schema/mhs-ingest.schema.json](schema/mhs-ingest.schema.json) | JSON Schema for ingest batches |
