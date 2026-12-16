@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Send feedback{% endblock %}
+{% block content %}
+{% if sent %}
+<div class="page-head"><h1>Thank you</h1></div>
+<section class="card section stack">
+  <p>Your feedback is with the CareBack team. We read every message, and it shapes what we fix and build next.</p>
+  <p>{% if from_path %}<a class="btn primary" href="{{ from_path }}">Back to {{ screen_label }}</a>{% else %}<a class="btn primary" href="/">Back to Home</a>{% endif %}</p>
+</section>
+{% else %}
+<div class="page-head"><div>
+  <h1>Send feedback</h1>
+  <div class="muted">Tell us what went wrong, what was confusing or what would help. It goes to the CareBack team, not your insurer or provider.</div>
+</div></div>
+{% if error %}<p class="alert bad" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/feedback" class="card section stack feedback-form">
+  {{ csrf_input() }}
+  <input type="hidden" name="from_path" value="{{ from_path }}">
+  <input type="hidden" name="viewport" value="" data-viewport>
+  <fieldset class="checks"><legend>What is it about?</legend>
+    {% for key, label in categories.items() %}<label class="check-label"><input type="radio" name="category" value="{{ key }}" required {{ 'checked' if category == key }}> {{ label }}</label>{% endfor %}
+  </fieldset>
+  <label class="grow">Your feedback
+    <textarea name="message" rows="6" maxlength="4000" required aria-describedby="feedback-privacy">{{ message or '' }}</textarea>
+  </label>
+  <p class="small muted" id="feedback-privacy">Please leave out names, member or account numbers and health details. Describe the screen and what you expected instead.</p>
+  <label class="check-label"><input type="checkbox" name="contact_ok" value="yes" {{ 'checked' if contact_ok }}> You may email me about this</label>
+  <details class="small feedback-context">
+    <summary>What's sent with it</summary>
+    <ul>
+      <li>The screen you were on: <strong>{{ screen_label }}</strong>{% if from_path %} (<code>{{ from_path }}</code>){% endif %}</li>
+      <li>Your screen size and browser, so we can see the problem the way you did</li>
+      <li>The app version{% if version %} ({{ version }}){% endif %} and the time</li>
+      <li>Your name, and your email only if you tick the box above</li>
+    </ul>
+    <p>Nothing on the page itself (amounts, providers, documents) is included. Your feedback is in your <a href="/data">data export</a> and is deleted with your account.</p>
+  </details>
+  <div class="actions">
+    <button class="btn primary" type="submit">Send feedback</button>
+    {% if from_path %}<a class="btn" href="{{ from_path }}">Cancel</a>{% endif %}
+  </div>
+</form>
+{% endif %}
+{% endblock %}

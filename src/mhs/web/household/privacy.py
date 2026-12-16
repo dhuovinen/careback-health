@@ -23,6 +23,7 @@ from mhs.data.keys import Keyring
 from mhs.data.money import to_dollars
 from mhs.data.objects import ObjectStore
 from mhs.vault.client import VaultClient
+from mhs.web.household.feedback import Feedback
 from mhs.web.household.files import EncryptedFiles
 
 LOG_DAYS = 365
@@ -95,6 +96,10 @@ def export_household(db: Database, keyring: Keyring, objects: ObjectStore, vault
         if card_files:
             manifest["records"]["card_image"] = len(card_files)
             add("cards.json", json.dumps(card_files, indent=2).encode())
+        sent = Feedback(db).for_household(household_id)  # PLT-10: what the household's members told the owner
+        if sent:
+            manifest["records"]["feedback"] = len(sent)
+            add("feedback.json", json.dumps(sent, indent=2).encode())
         identifiers = vault.entries(household_id)
         manifest["records"]["vault_entry"] = len(identifiers)
         add("identifiers.json", json.dumps(identifiers, indent=2).encode())
@@ -105,6 +110,7 @@ def export_household(db: Database, keyring: Keyring, objects: ObjectStore, vault
             "files/           the statements, EOBs and uploads you stored, unchanged, and any insurance card\n"
             "                 images kept for you (cards.json says which plan each is for)\n"
             "uploads.json     your uploads and what was read from them, with your corrections\n"
+            "feedback.json    feedback you sent from the app, with the page you sent it from (if any)\n"
             "identifiers.json names and numbers that appear in your records as tokens (tok_...)\n"
             "manifest.json    counts and a SHA-256 for every file\n"))
         z.writestr("manifest.json", json.dumps(manifest, indent=2))

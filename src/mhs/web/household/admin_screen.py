@@ -1,7 +1,8 @@
 """The owner's admin screen (PLT-09, ADR-049): feature toggles for the whole service, and counts.
 
 Only an owner reaches it, and only in a session that entered the authenticator code; anyone else gets 404, as for a
-page that doesn't exist. It shows no household's health data: settings, counts and who changed what.
+page that doesn't exist. It shows no household's health data: settings, counts, who changed what, and the feedback
+members chose to send (PLT-10, ADR-064).
 """
 
 from collections.abc import Callable
@@ -14,13 +15,17 @@ from mhs.data.objects import ObjectStore
 from mhs.stack import AppConfig
 from mhs.web.household import privacy
 from mhs.web.household.auth import Accounts, Session
+from mhs.web.household.feedback import CATEGORIES as FEEDBACK_CATEGORIES, Feedback, add_feedback_admin, screen_name
 from mhs.web.household.features import ALLOW_SIGNUP, KEEP_CARD_IMAGES, REQUIRE_CODE, REQUIRE_CONSENT, Features, provider_setting
 
+FEEDBACK_SHOWN = 50  # the newest; `mhs-admin feedback list` has them all
 KNOWN_PROVIDERS = {"google": "Google", "microsoft": "Microsoft", "apple": "Apple"}
 
 
 def add_admin_screen(app: FastAPI, *, config: AppConfig, accounts: Accounts, features: Features, db: Database,
-                     page: Callable, member: Callable, check_csrf: Callable, objects: ObjectStore | None = None) -> None:
+                     page: Callable, member: Callable, check_csrf: Callable, objects: ObjectStore | None = None,
+                     feedback: Feedback | None = None) -> None:
+    feedback = feedback or Feedback(db)
     configured = {p.name: p for p in config.sign_in_providers}
 
     def owner(request: Request) -> Session:
@@ -38,7 +43,10 @@ def add_admin_screen(app: FastAPI, *, config: AppConfig, accounts: Accounts, fea
                     require_consent=settings[REQUIRE_CONSENT], allow_signup=settings[ALLOW_SIGNUP],
                     signup_providers=signup_providers, keep_card_images=settings[KEEP_CARD_IMAGES],
                     card_images=features.card_image_counts(),
-                    counts=features.counts(), changes=features.changes(), **ctx)
+                    counts=features.counts(), changes=features.changes(),
+                    feedback_counts=feedback.counts(), feedback_categories=FEEDBACK_CATEGORIES,
+                    feedback=[{**f, "screen_label": screen_name(f["screen"], f["page_path"])}
+                              for f in feedback.entries(limit=FEEDBACK_SHOWN)], feedback_shown=FEEDBACK_SHOWN, **ctx)
 
     @app.get("/admin", response_class=HTMLResponse)
     def admin(request: Request):
@@ -122,3 +130,5 @@ def add_admin_screen(app: FastAPI, *, config: AppConfig, accounts: Accounts, fea
         features.set(provider_setting(name), state == "on", member_id=session.member_id,
                      household_id=session.household_id)
         return RedirectResponse("/admin", status_code=303)
+
+    add_feedback_admin(app, feedback=feedback, owner=owner, check_csrf=check_csrf)

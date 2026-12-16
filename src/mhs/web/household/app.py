@@ -35,6 +35,7 @@ from mhs.web.household import privacy, security
 from mhs.web.household.admin_screen import add_admin_screen
 from mhs.web.household.card_scan import add_card_scan
 from mhs.web.household.auth import AccountError, Accounts, Member, Session
+from mhs.web.household.feedback import Feedback, add_feedback
 from mhs.web.household.features import ALLOW_SIGNUP, REQUIRE_CODE, Features
 from mhs.web.household.files import EncryptedFiles
 from mhs.web.household.intake import TOKEN, Intake, add_intake
@@ -206,7 +207,7 @@ def create_app(
         settings = features.all()
         signup = signup_open(settings)
         return {"session": session if signed_in else None, "csrf": session.csrf_token if session else "",
-                "show_nav": signed_in, "path_import": False,
+                "show_nav": signed_in, "path_import": False, "feedback_on": signed_in,
                 "landing_link": {"href": "/signin", "label": "Sign in or sign up" if signup else "Sign in"},
                 "public_url": config.public_url,
                 "sign_in_providers": providers_on(settings), "signup_open": signup,
@@ -462,8 +463,10 @@ def create_app(
     add_social_sign_in(app, config=config, accounts=accounts, db=db, page=page, member=member, check_csrf=check_csrf,
                        set_cookie=set_cookie, providers_on=providers_on, needs_code=needs_code, mfa_page=mfa_page,
                        sign_up=begin_signup)
+    feedback = Feedback(db)
     add_admin_screen(app, config=config, accounts=accounts, features=features, db=db, page=page, member=member,
-                     check_csrf=check_csrf, objects=objects)
+                     check_csrf=check_csrf, objects=objects, feedback=feedback)
+    add_feedback(app, feedback=feedback, page=page, member=member, check_csrf=check_csrf)
     add_waitlist(app, waitlist=Waitlist(db))
 
     @app.get("/account", response_class=HTMLResponse)

@@ -52,6 +52,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); }
     });
   });
+  // PLT-10: the feedback form sends the member's screen size with their words (the form lists it).
+  document.querySelectorAll("input[data-viewport]").forEach((el) => {
+    el.value = `${window.innerWidth}x${window.innerHeight}`;
+  });
   // Progress bars take their width from data-pct.
   // UX-11: a dot's details, on hover, keyboard focus or a tap.
   const detail = document.getElementById("dot-detail");

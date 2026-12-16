@@ -691,3 +691,17 @@ The owner asked on 2026-11-30 for a visit experience that is "super easy", start
 - **Detail sections:** line by line and codes, every check, documents, and HSA and tax when the visit has a tax category.
 - Kept from the first build: the Visits list's four steps, `web/visit_view.py` as the only mapping, no change to `core/`, CSP-clean templates. Why facts and not advice is explained to members on Help (`/help#facts`, the **?** at the top right). Not taken from the mock-ups: payment instructions, a second badge, modals, and figures the app doesn't hold (card endings, provider account numbers, a payment split the data doesn't show).
 
+
+### ADR-064 · In-app feedback, PLT-10 (Accepted 2026-12-16)
+
+**Context.** The owner asked on 2026-12-16 for a way for members to send feedback from inside the app, with the screen they were on, to learn what to fix and build next.
+
+**Decision.**
+- **Where:** a speech-bubble button in every signed-in page's header and "Send feedback" in the phone's More menu, both linking to `/feedback?from=<the page's path>`. A full page, not a pop-up, so it works the same on phones, keeps the templates CSP-clean and needs no script to send.
+- **What is kept** (`app.feedback`, migration 020): the kind (something's wrong, confusing, an idea, something I like), the member's words (up to 4,000 characters), whether they may be emailed about it, the path they came from without its query string, that path's route (`/visits/{visit_id}`, so feedback groups by screen), the window size (`app.js`), the browser's user agent and the app version (`MHS_VERSION`, else Cloud Run's `K_REVISION`). Nothing from the page itself: no amounts, provider names or records. The form says what is sent and asks the member to leave names, numbers and health details out.
+- **Whose it is:** the row names the member and household and is deleted with them (cascade), and it is in the household's export (`feedback.json`).
+- **Who reads it:** owners, on the admin screen (the newest 50, with "Mark done") and with `mhs-admin feedback list|count|done|new` (`--csv`, `--status`, `--since`). This is the one place the admin screen shows words a member wrote, because they wrote them for the owner; their email shows only when they ticked "You may email me".
+- **Abuse:** signed-in members only, CSRF and the same-origin check, at most 30 a day per member. The `from` path must be a same-site path, never another host.
+- **Release 0** (the local app) has no feedback link.
+
+**Consequences.** Feedback text is free text a member may still fill with health details despite the request; it stays in the Release 1 database like other member data and is covered by export and delete. No email is sent to the owner on new feedback (CareBack sends no mail yet); the admin screen's count of new items is the signal. Tests: `tests/test_r1_feedback.py` (TC-PLT-10-1 to 6), `/feedback` in `tests/test_ux_layout.py`.

@@ -16,7 +16,7 @@ import getpass
 import json
 import secrets
 import sys
-from datetime import date
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 
 from mhs.core.accuracy import TARGET, Accuracy, accuracy, open_findings, percent
@@ -33,6 +33,7 @@ from mhs.stack import load_app_config
 from mhs.web.household.files import EncryptedFiles
 from mhs.web.household.auth import AccountError, Accounts
 from mhs.web.household.features import REQUIRE_CODE, Features
+from mhs.web.household.feedback import CATEGORIES as FEEDBACK_CATEGORIES, Feedback, screen_name
 from mhs.web.household.waitlist import Waitlist
 
 
@@ -188,6 +189,45 @@ def demo_setup(accounts: Accounts, password: str, household: str = DEMO_HOUSEHOL
     return household_id, totp_secret
 
 
+def feedback_command(feedback: Feedback, args) -> None:
+    if args.action in ("done", "new"):
+        if args.id is None:
+            raise AccountError("Give the feedback's number with --id (the first column of the list).")
+        if not feedback.set_status(args.id, args.action):
+            raise AccountError(f"There's no feedback number {args.id}.")
+        print(f"Feedback {args.id} is marked {args.action}.")
+        return
+    if args.action == "count":
+        counts = feedback.counts()
+        print(f"{counts['total']} ({counts['new']} new)")
+        return
+    since = None
+    if args.since:
+        try:
+            since = datetime.combine(date.fromisoformat(args.since), time(), timezone.utc)
+        except ValueError:
+            raise AccountError("Give --since as YYYY-MM-DD.") from None
+    rows = feedback.entries(status=args.status, since=since)
+    if args.csv:
+        out = csv.writer(sys.stdout)
+        out.writerow(["id", "sent_utc", "status", "category", "screen", "page", "message", "member", "email",
+                      "viewport", "browser", "app_version"])
+        for r in rows:
+            out.writerow([r["id"], f"{r['created_at']:%Y-%m-%d %H:%M}", r["status"], r["category"],
+                          screen_name(r["screen"], r["page_path"]), r["page_path"], r["message"], r["display_name"],
+                          r["email"] or "", r["viewport"], r["user_agent"], r["app_version"]])
+        return
+    if not rows:
+        print("No feedback.")
+    for r in rows:
+        who = f"{r['display_name']} <{r['email']}>" if r["email"] else r["display_name"]
+        print(f"#{r['id']}  {r['created_at']:%Y-%m-%d %H:%M}  {r['status']}  "
+              f"{FEEDBACK_CATEGORIES.get(r['category'], r['category'])}  on {screen_name(r['screen'], r['page_path'])}"
+              f"{' (' + r['page_path'] + ')' if r['page_path'] else ''}  from {who}")
+        for line in r["message"].splitlines() or [""]:
+            print(f"    {line}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="mhs-admin", description="Manage households and members")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -227,6 +267,12 @@ def main(argv: list[str] | None = None) -> None:
     w.add_argument("action", choices=["list", "remove", "count"])
     w.add_argument("--email", help="the address to remove")
     w.add_argument("--csv", action="store_true", help="list as CSV with a header row, to paste into an email tool")
+    fb = sub.add_parser("feedback", help="what members sent with Send feedback (PLT-10, ADR-064): list, or mark done")
+    fb.add_argument("action", choices=["list", "count", "done", "new"])
+    fb.add_argument("--id", type=int, help="the feedback to mark done or new")
+    fb.add_argument("--status", choices=["new", "done"], help="list only new or done feedback")
+    fb.add_argument("--since", metavar="DATE", help="list only feedback sent on or after this date (YYYY-MM-DD)")
+    fb.add_argument("--csv", action="store_true", help="list as CSV with a header row, for a spreadsheet")
     c = sub.add_parser("require-code", help="whether members must enter the authenticator code (the admin screen "
                                             "does the same; ADR-049)")
     c.add_argument("state", choices=["on", "off", "status"])
@@ -289,6 +335,8 @@ def main(argv: list[str] | None = None) -> None:
                 for row in waitlist.entries():
                     print(f"{row['email']}\t{row['joined_at']:%Y-%m-%d}\tconsent {row['consent_version']}"
                           f"\tfrom {row['source'] or 'unknown'}")
+        elif args.command == "feedback":
+            feedback_command(Feedback(db), args)
         elif args.command == "require-code":
             features = Features(db)
             if args.state != "status":
