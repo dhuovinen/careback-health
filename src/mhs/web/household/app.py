@@ -31,6 +31,7 @@ from mhs.ingest.ocr import get_engine
 from mhs.ingest.scrub import scrubber_class
 from mhs.stack import AppConfig, load_app_config
 from mhs.vault.client import VaultClient, VaultError
+from mhs.web.demo import mount_demo
 from mhs.web.household import privacy, security
 from mhs.web.household.admin_screen import add_admin_screen
 from mhs.web.household.card_scan import add_card_scan
@@ -585,6 +586,9 @@ def create_app(
 
     add_consent(app, db=db, page=page, member=member, check_csrf=check_csrf, required=features.require_consent,
                 set_ai=accounts.set_ai_extraction)
+    # ADR-064: the demo walkthrough at /demo, open to anyone; its made-up household lives in memory and never
+    # reaches the database, the vault, the queue or a member's household.
+    mount_demo(app, config.cookie_secure)
     host = HouseholdHost(app.state, db, keyring, objects, config.cookie_secure, vault)
     host.may_collect = lambda request: consented(host.session(request))
     preview_import = add_pages(app, templates, host)

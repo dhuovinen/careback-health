@@ -18,6 +18,7 @@ from mhs.data.importer import FolderFiles
 from mhs.data.settings_file import export_settings
 from mhs.data.store import Store
 from mhs.ingest.ocr import get_engine
+from mhs.web.demo import mount_demo
 from mhs.web.household.card_scan import CardHost, MemoryCards, mount_card_scan
 from mhs.web.pages import WEB, add_pages, card_member_number, make_templates
 
@@ -100,6 +101,7 @@ def create_app(config: Config | None = None) -> FastAPI:
         return FileResponse(WEB / "static" / "favicon.ico", media_type="image/x-icon")
 
     host = LocalHost(config)
+    mount_demo(app)  # ADR-064: the walkthrough at /demo, in memory, never in the data folder
     add_pages(app, templates, host)
     owner = SimpleNamespace(household_id="local", member_id="owner")
     ocr = get_engine(os.environ.get("MHS_OCR_ENGINE", "stub"))
