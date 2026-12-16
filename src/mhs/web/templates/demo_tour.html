@@ -41,7 +41,8 @@
   {% if added %}
   <p class="good-ink"><strong>Added to the demo household.</strong></p>
   {% else %}
-  <form method="post" action="/tour/{{ n }}/add" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Confirm and add to the demo</button></form>
+  <p>In the app, this is the last step of an upload: you check what was read, then add it to your visits. Here the button adds {{ 'it' if papers|length == 1 else 'them' }} to the made-up household so the pages update.</p>
+  <form method="post" action="/tour/{{ n }}/add" class="actions">{{ csrf_input() }}<button class="btn primary" type="submit">Upload {{ 'this' if papers|length == 1 else 'these' }} to the demo</button></form>
   {% if n > demo.added + 1 %}<p class="small muted">Steps {{ demo.added + 1 }} to {{ n - 1 }} come in with it.</p>{% endif %}
   {% endif %}
 </section>
